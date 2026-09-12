@@ -98,3 +98,11 @@ not prove that real extraction works.
 3. through ["temprature"]
 4. outfit_prompt contain prompt to LLM asking for an appropriate outfit according to live weather
 5. cause it's private data, .gitignore make sure that git not tracking this file
+
+### Module 4 — Lesson 6 — APIs to use AI models — 2026-09-12
+
+1. The system is the behavior HOW to implement the response, and the user is the WHAT is the question from the user?
+2. it controls randomness/varying responses to the prompt
+3. response = completion.choices[0].message.content
+4. .env is the file containing the key, load_env() the method loading the file, os.getenv() getting the key from the file
+5. the methods in the course was calling real LLM, our functions were just echoed the prompt
