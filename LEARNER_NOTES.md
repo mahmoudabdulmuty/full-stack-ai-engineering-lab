@@ -106,3 +106,11 @@ not prove that real extraction works.
 3. response = completion.choices[0].message.content
 4. .env is the file containing the key, load_env() the method loading the file, os.getenv() getting the key from the file
 5. the methods in the course was calling real LLM, our functions were just echoed the prompt
+
+### Module 3 — Lesson Cold Check — Supplier Review — 2026-12-02
+
+1. DictReader
+2. filtering suppliers through making conditions inside if conditions
+3. writing outputs through the "w" second param inside the open() method
+4. with ends the block by default with close no need to wite it
+5. writing report+= concatenates it's new value to the old value
