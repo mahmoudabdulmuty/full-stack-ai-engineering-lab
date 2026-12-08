@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualizer — Files, Handles, Memory & CSV</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .row { display: grid; grid-template-columns: minmax(140px, 1fr) 60px minmax(200px, 1.4fr); gap: .6rem; align-items: stretch; margin: 1rem 0; }
+  @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem; }
+  .panel h4 { margin: 0 0 .55rem; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .5px; }
+  .file-tile { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .65rem; margin: .35rem 0; font-size: .88rem; transition: all .2s; background: var(--paper); }
+  .file-tile .fname { font-weight: 700; }
+  .file-tile .fstatus { font-size: .76rem; color: var(--muted); margin-top: 2px; }
+  .file-tile.open { border-color: var(--accent); background: var(--accent-soft); }
+  .file-tile.done { opacity: .5; }
+  .content-box { border: 1px dashed var(--line); border-radius: 8px; padding: .55rem .65rem; font-size: .74rem; color: var(--ink); background: var(--paper); min-height: 84px; }
+  .content-box .prose { font-size: .8rem; }
+  .content-box .match { background: #fde68a; color: #422006; border-radius: 3px; padding: 0 2px; }
+  .content-box .nomatch { text-decoration: line-through; opacity: .6; }
+  .controls { display: flex; gap: .5rem; flex-wrap: wrap; margin: .8rem 0; }
+  .controls button { border: 1px solid var(--accent); background: var(--paper); color: var(--accent); border-radius: 8px; padding: .5rem .9rem; cursor: pointer; font-weight: 600; font-size: .85rem; }
+  .controls button:hover:not(:disabled) { background: var(--accent-soft); }
+  .controls button:disabled { opacity: .4; cursor: default; }
+  .note-box { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .7rem .9rem; border-radius: 0 8px 8px 0; min-height: 3rem; font-size: .93rem; margin: .8rem 0; }
+  .code { font-size: .86rem; }
+  .mode-lab { margin-top: 2rem; }
+  .mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 1rem 0; }
+  @media (max-width: 720px) { .mode-grid { grid-template-columns: 1fr; } }
+  .state-value { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; min-height: 2.4rem; white-space: pre-wrap; }
+  .danger { border-color: #dc2626 !important; color: #b91c1c !important; }
+  .concept-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1rem 0; }
+  @media (max-width: 760px) { .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .concept-grid { grid-template-columns: 1fr; } }
+  .concept-node { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; }
+  .concept-node strong { display: block; color: var(--accent); margin-bottom: .25rem; }
+  .concept-node code { font-size: .78rem; }
+  .pipeline-lab { margin-top: 2rem; }
+  .csv-state-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1rem 0; }
+  @media (max-width: 780px) { .csv-state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .csv-state-grid { grid-template-columns: 1fr; } }
+  .stage-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; transition: border-color .18s, background .18s; }
+  .stage-panel.active { border-color: var(--accent); background: var(--accent-soft); }
+  .stage-panel h4 { margin: 0 0 .4rem; color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .45px; }
+  .stage-panel .state-value { font-size: .78rem; }
+  .error-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .8rem 0; }
+  @media (max-width: 680px) { .error-grid { grid-template-columns: 1fr; } }
+  .error-grid button { text-align: left; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: .65rem; cursor: pointer; }
+  .error-grid button:hover { border-color: var(--accent); }
+  .error-grid button strong { display: block; color: var(--accent); }
+  .error-result { background: var(--paper); border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; padding: .7rem .9rem; min-height: 4rem; }
+  .error-result code { display: block; margin-top: .2rem; color: var(--bad); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <h1>Files → Handles → Memory → CSV</h1>
+    <p class="sub">Module 3 — keep the disk file, live handle, in-memory values, and parser as separate things.</p>
+  </div>
+</header>
+
+<main>
+  <p class="lead">
+    <code>open(path, "r")</code> gives a <strong>handle</strong>. <code>.read()</code> pours the whole file
+    into <strong>one string</strong> you can slice, test with <code>in</code>, print, feed to an f-string.
+    <code>.close()</code> releases the handle. Step through the loop over three files below.
+  </p>
+
+  <h2 class="section">The four things people accidentally call “the file”</h2>
+  <div class="concept-grid" aria-label="File data flow concepts">
+    <div class="concept-node"><strong>1. Path + disk file</strong><code>"practice/data/a.txt"</code><br>Persistent location and contents.</div>
+    <div class="concept-node"><strong>2. File handle</strong><code>file = open(path, "r")</code><br>Live resource with mode and cursor.</div>
+    <div class="concept-node"><strong>3. In-memory value</strong><code>text = file.read()</code><br>A string that survives handle close.</div>
+    <div class="concept-node"><strong>4. Parser / collection</strong><code>DictReader(file)</code><br>Lazy row parser; collect rows into a list.</div>
+  </div>
+
+  <div class="note">
+    Closing affects the <strong>handle</strong>. It does not delete the disk file, the string already read, or dictionaries already collected.
+  </div>
+
+  <pre class="code"><code>files = ["madrid.txt", "tokyo.txt", "cape-town.txt"]
+for fname in files:
+    f = open(fname, "r")     # handle
+    text = f.read()          # one string
+    f.close()                # release
+    if "restaurant" in text:
+        print("food:", fname)</code></pre>
+
+  <div class="row">
+    <div class="panel">
+      <h4>files (on disk)</h4>
+      <div id="filesList"></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="panel">
+      <h4>content (a string)</h4>
+      <div class="content-box" id="contentBox">— no file opened yet —</div>
+    </div>
+  </div>
+
+  <div class="note-box" id="noteBox">Press Next. Watch: handle opens, content becomes a string, handle closes — every file, one at a time.</div>
+
+  <div class="controls">
+    <button id="prev">← Back</button>
+    <button id="next">Next →</button>
+    <button id="reset">Reset</button>
+    <span id="stepCounter" style="align-self:center;color:var(--muted);font-size:.85rem;"></span>
+  </div>
+
+  <div class="note">
+    <strong>What sticks:</strong> the file on disk vs the string <em>in memory</em>. After <code>.read()</code> +
+    <code>.close()</code>, <code>text</code> is a normal string — you can <code>len()</code> it, test
+    <code>"in"</code> it, feed it to an LLM prompt. And the loop variable <code>fname</code> is just a
+    string; that's why the <code>files</code> list can be any list.
+  </div>
+
+  <section class="mode-lab">
+    <h2>Write-mode lab: watch the file and handle separately</h2>
+    <p>
+      The disk starts with <code>OLD</code>. Try the real sequence:
+      open <code>"w"</code> → write <code>NEW</code> → close → open <code>"r"</code> → read.
+      Deliberately press Read while the writer is open to see why that fails.
+    </p>
+
+    <div class="mode-grid">
+      <div class="panel">
+        <h4>report.txt on disk</h4>
+        <div class="state-value" id="diskState">OLD</div>
+      </div>
+      <div class="panel">
+        <h4>current handle</h4>
+        <div class="state-value" id="handleState">closed</div>
+      </div>
+      <div class="panel">
+        <h4>string read into memory</h4>
+        <div class="state-value" id="memoryState">—</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="openWrite">Open "w"</button>
+      <button id="writeNew">Write NEW</button>
+      <button id="closeHandle">Close</button>
+      <button id="openRead">Open "r"</button>
+      <button id="readFile">Read</button>
+      <button id="resetMode">Reset lab</button>
+    </div>
+    <div class="note-box" id="modeNote">Start by opening report.txt in write mode. Notice when OLD disappears.</div>
+  </section>
+
+  <section class="pipeline-lab">
+    <h2>CSV lab: watch a lazy reader become a reusable list</h2>
+    <p>
+      <code>DictReader</code> needs an iterable of complete lines. The open handle supplies lines lazily.
+      The collected list remains after the <code>with</code> block closes the handle.
+    </p>
+
+    <pre class="code"><code>with open("players.csv", encoding="utf-8", newline="") as file:
+    reader = csv.DictReader(file)   # lazy parser
+    players = []
+    for row in reader:             # one dict per CSV record
+        players.append(row)
+
+# handle closed; players still usable</code></pre>
+
+    <div class="csv-state-grid">
+      <div class="stage-panel" id="csvDiskPanel"><h4>disk: players.csv</h4><div class="state-value" id="csvDiskState"></div></div>
+      <div class="stage-panel" id="csvHandlePanel"><h4>file handle</h4><div class="state-value" id="csvHandleState"></div></div>
+      <div class="stage-panel" id="csvReaderPanel"><h4>DictReader</h4><div class="state-value" id="csvReaderState"></div></div>
+      <div class="stage-panel" id="csvListPanel"><h4>players list</h4><div class="state-value" id="csvListState"></div></div>
+    </div>
+
+    <div class="note-box" id="csvNote" aria-live="polite"></div>
+    <div class="controls">
+      <button id="csvPrev">← Back</button>
+      <button id="csvNext">Next →</button>
+      <button id="csvWrong">Show <code>f.read()</code> mistake</button>
+      <button id="csvReset">Reset CSV lab</button>
+      <span id="csvCounter" style="align-self:center;color:var(--muted);font-size:.85rem;"></span>
+    </div>
+  </section>
+
+  <section class="pipeline-lab">
+    <h2>Error clinic: operation + state → exact failure</h2>
+    <p>Select a situation. Name the error before clicking it during interview practice.</p>
+    <div class="error-grid">
+      <button data-error-case="missing"><strong>Read missing path</strong><code>open("x.txt", "r")</code></button>
+      <button data-error-case="read-writer"><strong>Read write-only handle</strong><code>writer.read()</code></button>
+      <button data-error-case="write-reader"><strong>Write read-only handle</strong><code>reader.write("x")</code></button>
+      <button data-error-case="closed"><strong>Use closed handle</strong><code>file.read()</code></button>
+      <button data-error-case="key"><strong>Missing dict key</strong><code>row["Goals"]</code></button>
+      <button data-error-case="index"><strong>Missing list position</strong><code>rows[99]</code></button>
+    </div>
+    <div class="error-result" id="errorResult" aria-live="polite">Choose a situation to reveal the exact error and cause.</div>
+  </section>
+
+</main>
+
+<footer>
+  ai-python-tutor — interactive component · pairs with M3L1–M3L5.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var files = [
+    { name: "madrid.txt",      snippet: "Madrid is one of Europe's most vibrant capitals... tapas, art galleries." },
+    { name: "tokyo.txt",       snippet: "I recently traveled to Tokyo... Tsuta, Afuri... restaurants." },
+    { name: "cape-town.txt",   snippet: "Cape Town is a beautiful city... The Test Kitchen, La Colombe..." }
+  ];
+  /* steps: which file index is 'open', and what snippet shows (with a highlight on 'restaurant' when relevant) */
+  var steps = [
+    { i: -1, open: -1, text: "", note: "files (on disk) sit in the files list, not in memory yet." },
+    { i: 0,  open: 0, text: "Madrid is one of Europe's most vibrant capitals... tapas, art galleries.",
+      note: 'Pass 1: fname = "madrid.txt". open() give a handle… nothing in memory yet until .read()' },
+    { i: 0,  open: -1, text: "Madrid is one of Europe's most vibrant capitals... tapas, art galleries.",
+      note: '.read() pours contents into `text` (one string). .close() releases the handle. Test: "restaurant" in text → false → no print.' },
+    { i: 1,  open: 1, text: "Tokyo… I recently visited Tokyo and here's a list of inspiring restaurants.",
+      note: 'Pass 2: fname = "tokyo.txt". open → read → close. Test: "restaurant" in text → true → print("food: tokyo.txt")' },
+    { i: 2,  open: 2, text: "Cape Town… The Test Kitchen, La Colombe… restaurant reviews.",
+      note: 'Pass 3: fname = "cape-town.txt". open → read → close. Test: "restaurant" in text → true → print("food: cape-town.txt")' },
+    { i: -2, open: -1, text: "", note: "Loop ends (turnstile empty). Nothing prints again — the loop visited all three files once." }
+  ];
+
+  var idx = 0;
+  var filesEl = document.getElementById("filesList");
+  var contentBox = document.getElementById("contentBox");
+  var noteBox = document.getElementById("noteBox");
+  var stepCounter = document.getElementById("stepCounter");
+  var btnPrev = document.getElementById("prev");
+  var btnNext = document.getElementById("next");
+  var btnReset = document.getElementById("reset");
+
+  function render() {
+    var s = steps[idx];
+    filesEl.innerHTML = "";
+    files.forEach(function (f, i) {
+      var d = document.createElement("div");
+      var cls = "file-tile";
+      if (i < s.i) cls += " done";
+      if (i === s.open) cls += " open";
+      d.className = cls;
+      d.innerHTML = '<div class="fname">' + f.name + '</div><div class="fstatus">' + (i === s.open ? "● open now" : (i < s.i ? "✓ processed" : "·")) + "</div>";
+      filesEl.appendChild(d);
+    });
+    if (s.text) {
+      contentBox.innerHTML = '<div class="prose">' + s.text + "</div>";
+    } else {
+      contentBox.textContent = "no file opened yet / loop finished";
+    }
+    noteBox.textContent = s.note;
+    stepCounter.textContent = "step " + (idx + 1) + " / " + steps.length;
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === steps.length - 1;
+  }
+
+  btnNext.addEventListener("click", function () { if (idx < steps.length - 1) { idx++; render(); } });
+  btnPrev.addEventListener("click", function () { if (idx > 0) { idx--; render(); } });
+  btnReset.addEventListener("click", function () { idx = 0; render(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") btnNext.click();
+    if (e.key === "ArrowLeft") btnPrev.click();
+  });
+
+  render();
+
+  var diskText = "OLD";
+  var handleMode = null;
+  var isOpen = false;
+  var memoryText = "—";
+  var diskState = document.getElementById("diskState");
+  var handleState = document.getElementById("handleState");
+  var memoryState = document.getElementById("memoryState");
+  var modeNote = document.getElementById("modeNote");
+
+  function renderMode(note, isError) {
+    diskState.textContent = diskText === "" ? "(empty)" : diskText;
+    handleState.textContent = isOpen ? 'open in "' + handleMode + '" mode' : "closed";
+    memoryState.textContent = memoryText;
+    modeNote.textContent = note;
+    modeNote.style.borderLeftColor = isError ? "#dc2626" : "var(--accent)";
+  }
+
+  document.getElementById("openWrite").addEventListener("click", function () {
+    if (isOpen) return renderMode("Close the current handle before opening another one.", true);
+    isOpen = true;
+    handleMode = "w";
+    diskText = "";
+    renderMode('open(..., "w") truncates the old contents immediately. The handle can write, not read.', false);
+  });
+  document.getElementById("writeNew").addEventListener("click", function () {
+    if (!isOpen || handleMode !== "w") return renderMode('Write requires an open "w" handle.', true);
+    diskText = "NEW";
+    renderMode("NEW is now on disk. Close the writer before verifying it.", false);
+  });
+  document.getElementById("closeHandle").addEventListener("click", function () {
+    if (!isOpen) return renderMode("The handle is already closed.", true);
+    isOpen = false;
+    handleMode = null;
+    renderMode("Handle closed. The file remains on disk; reopen it in read mode.", false);
+  });
+  document.getElementById("openRead").addEventListener("click", function () {
+    if (isOpen) return renderMode("Close the current handle before opening another one.", true);
+    isOpen = true;
+    handleMode = "r";
+    renderMode('Fresh "r" handle opened. It can read, not write.', false);
+  });
+  document.getElementById("readFile").addEventListener("click", function () {
+    if (!isOpen) return renderMode("A closed handle cannot read. Open the path again in read mode.", true);
+    if (handleMode !== "r") return renderMode('This handle is write-only: io.UnsupportedOperation: not readable.', true);
+    memoryText = diskText;
+    renderMode("The disk contents are now also stored as a Python string in memory.", false);
+  });
+  document.getElementById("resetMode").addEventListener("click", function () {
+    diskText = "OLD";
+    handleMode = null;
+    isOpen = false;
+    memoryText = "—";
+    renderMode("Reset: report.txt contains OLD and no handle is open.", false);
+  });
+  renderMode("Start by opening report.txt in write mode. Notice when OLD disappears.", false);
+
+  var csvSteps = [
+    {
+      active: "disk",
+      handle: "closed",
+      reader: "—",
+      list: "[]",
+      note: "The CSV exists on disk. Python has not acquired a handle or parsed any rows."
+    },
+    {
+      active: "handle",
+      handle: 'open in "r" mode\ncursor: start',
+      reader: "—",
+      list: "[]",
+      note: "open() returns a live handle. It does not return the CSV contents."
+    },
+    {
+      active: "reader",
+      handle: 'open in "r" mode\ncursor: header',
+      reader: 'connected to handle\nkeys: Name, Team',
+      list: "[]",
+      note: "DictReader is lazy. It knows how to parse the header, but it is not a list of rows."
+    },
+    {
+      active: "list",
+      handle: 'open in "r" mode\ncursor: row 2',
+      reader: 'yielded {Name: "Ali", Team: "Al Ahly"}',
+      list: '[{Name: "Ali", Team: "Al Ahly"}]',
+      note: "One loop iteration asks the reader for one record. append() stores the produced dictionary."
+    },
+    {
+      active: "list",
+      handle: 'open in "r" mode\ncursor: EOF',
+      reader: "exhausted",
+      list: '[{Name: "Ali", ...},\n {Name: "Omar", ...},\n {Name: "Youssef", ...}]',
+      note: "The loop consumed every row. The reader is exhausted; the list now owns the collected dictionaries."
+    },
+    {
+      active: "list",
+      handle: "closed automatically",
+      reader: "cannot read closed stream",
+      list: '[{Name: "Ali", ...},\n {Name: "Omar", ...},\n {Name: "Youssef", ...}]',
+      note: "The with block ended. The handle closed; the collected list remains usable in later code."
+    }
+  ];
+  var csvIndex = 0;
+  var csvDiskState = document.getElementById("csvDiskState");
+  var csvHandleState = document.getElementById("csvHandleState");
+  var csvReaderState = document.getElementById("csvReaderState");
+  var csvListState = document.getElementById("csvListState");
+  var csvNote = document.getElementById("csvNote");
+  var csvCounter = document.getElementById("csvCounter");
+  var csvPanels = {
+    disk: document.getElementById("csvDiskPanel"),
+    handle: document.getElementById("csvHandlePanel"),
+    reader: document.getElementById("csvReaderPanel"),
+    list: document.getElementById("csvListPanel")
+  };
+
+  function renderCsv() {
+    var state = csvSteps[csvIndex];
+    csvDiskState.textContent = "Name,Team\nAli,Al Ahly\nOmar,Barcelona\nYoussef,Al Ahly";
+    csvHandleState.textContent = state.handle;
+    csvReaderState.textContent = state.reader;
+    csvListState.textContent = state.list;
+    csvNote.textContent = state.note;
+    csvCounter.textContent = "step " + (csvIndex + 1) + " / " + csvSteps.length;
+    Object.keys(csvPanels).forEach(function (key) {
+      csvPanels[key].classList.toggle("active", key === state.active);
+    });
+    document.getElementById("csvPrev").disabled = csvIndex === 0;
+    document.getElementById("csvNext").disabled = csvIndex === csvSteps.length - 1;
+  }
+
+  document.getElementById("csvPrev").addEventListener("click", function () {
+    if (csvIndex > 0) csvIndex--;
+    renderCsv();
+  });
+  document.getElementById("csvNext").addEventListener("click", function () {
+    if (csvIndex < csvSteps.length - 1) csvIndex++;
+    renderCsv();
+  });
+  document.getElementById("csvReset").addEventListener("click", function () {
+    csvIndex = 0;
+    renderCsv();
+  });
+  document.getElementById("csvWrong").addEventListener("click", function () {
+    csvHandleState.textContent = "file.read() → one str";
+    csvReaderState.textContent = "DictReader(str)\niterates characters";
+    csvListState.textContent = '[{\"N\": \"a\"}, {\"N\": \"m\"}, ...]';
+    csvNote.textContent = "The string contains the whole file, but iterating a string yields characters. Pass the live handle so DictReader receives lines.";
+    Object.keys(csvPanels).forEach(function (key) {
+      csvPanels[key].classList.toggle("active", key === "reader");
+    });
+  });
+  renderCsv();
+
+  var errors = {
+    missing: ["FileNotFoundError", 'Read mode requires the path to exist. Check the path and current working directory.'],
+    "read-writer": ["io.UnsupportedOperation: not readable", 'A handle opened with "w" allows writing, not reading.'],
+    "write-reader": ["io.UnsupportedOperation: not writable", 'A handle opened with "r" allows reading, not writing.'],
+    closed: ["ValueError: I/O operation on closed file", "The handle lifecycle ended. Reopen the path to get a fresh handle."],
+    key: ["KeyError: 'Goals'", "Bracket lookup requested a dictionary key that does not exist."],
+    index: ["IndexError: list index out of range", "The list exists, but that numeric position does not."]
+  };
+  var errorResult = document.getElementById("errorResult");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-error-case]"), function (button) {
+    button.addEventListener("click", function () {
+      var selected = errors[button.getAttribute("data-error-case")];
+      errorResult.innerHTML = "<strong>" + selected[0] + "</strong><br>" + selected[1];
+    });
+  });
+})();
+</script>
+</body>
+</html>

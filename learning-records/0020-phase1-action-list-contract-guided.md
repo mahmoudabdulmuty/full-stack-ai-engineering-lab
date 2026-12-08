@@ -1,0 +1,9 @@
+# Phase 1 Automation — Lesson 1 — Action-list output contract — Guided
+
+Closed 2026-12-08. Learner code: `practice/training.py`.
+
+- **Contract:** The representative note says Sara will send the floor plan by Thursday and the team discussed desk colors. The agreed output is one open action for Sara with a Thursday deadline and a separate reminder to listen back because the desk-color decision was unrecorded. The deadline is optional when the source gives none.
+- **Code:** A substring anywhere in the response gave a false pass. The learner moved from checking the whole response to the action text, then to an exact comparison on `action_deadline`. The final two hand-written responses differ only in that field. The tutor ran the learner script using the project Python. The script checks the deadline against Thursday for this example. The fixtures use the same desk-color text, which includes a discussion date absent from the representative note. The script does not check note accuracy, field presence, missing deadlines, or persistence. No live provider was called.
+- **Predictions:** Friday predicted and printed `Not Passed`. Thursday predicted and printed `Passed`.
+- **Explanation:** The learner explained the original false pass and why a separate deadline property helps. The initial note and final bullet blurred source input with response data. In the changed-context receipt question, the learner proposed exact comparison against the known receipt total of 250. The tutor made explicit that 520 would still pass a number-only check.
+- **Assistance and next step:** The tutor guided the field separation, exact comparison, and isolation of one variable across fixtures. The learner wrote all code and all five debrief bullets, with sentence starters for four. Resume with a learner-owned sketch of the live request, validation, and save flow. Recheck the response boundary during provider integration.
