@@ -114,3 +114,11 @@ not prove that real extraction works.
 3. writing outputs through the "w" second param inside the open() method
 4. with ends the block by default with close no need to wite it
 5. writing report+= concatenates it's new value to the old value
+
+### Module Phase 1 Automation — Lesson 1 — Action-list output contract — 2026-12-08
+
+1. how to handle checks over python files and what to expect to check from the user input before moving to real ai call
+2. My first check let the wrong deadline pass because we didn't have this deadline property to check specifically
+3. Giving the deadline its own field helped me check for the specific deadline correctly 
+4. I changed only one value between the two examples so we can make the entire deadline only the one to check and maybe the note doesn't have this deadline.
+5. A pretend response lets me test Checks from the user input, A real model call lets me see data from the AI
