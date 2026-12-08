@@ -31,7 +31,7 @@ Early lessons may model this process. Backend and product stages should increasi
 ## Now — Python and local automation
 
 - [DeepLearning.AI — AI Python for Beginners](https://www.deeplearning.ai/courses/ai-python-for-beginners/)
-  Active curriculum. Fetch the authenticated transcript first, compare it with demonstrated capability, teach only the missing step, and require learner-written practice. Current position: Module 3 is complete as Guided; Module 4 is next.
+  Authenticated M1–M4 coverage is complete. Module 3 and Module 4 retain their recorded Guided classifications. The Supplier Review closed as Guided, and the first real-provider automation is underway.
   Watching every video is not required for this learning plan. Use videos selectively when a visual demonstration, course-specific interface, or second explanation materially helps; transcript/notebook coverage plus learner-owned implementation, execution, explanation, and recheck remain the evidence path.
 - [The Python Tutorial](https://docs.python.org/3/tutorial/)
   Language authority for a programmer who is new to Python. Use on demand for semantics, files, exceptions, modules, classes, virtual environments, and standard-library behavior; do not run it as a second linear curriculum.
