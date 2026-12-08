@@ -1,0 +1,5 @@
+supplier_id,region,risk_score,status,detail_file
+S-410,Egypt,82,open,cold-m3-supplier-details/S-410.txt
+S-411,Spain,91,closed,cold-m3-supplier-details/S-411.txt
+S-412,Kenya,76,open,cold-m3-supplier-details/S-412.txt
+S-413,Egypt,55,open,cold-m3-supplier-details/S-413.txt
