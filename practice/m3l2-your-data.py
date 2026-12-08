@@ -48,7 +48,7 @@ note = f.read()
 f.close()
 print(note)
 # it gives me this error Traceback (most recent call last):
-#   File "C:\Users\Mahmoud\Downloads\ai-python-tutor\practice\m3l2-your-data.py", line 45, in <module>
+#   File "practice\m3l2-your-data.py", line 45, in <module>
 #     f = open("my-note.txt", "r")
 # FileNotFoundError: [Errno 2] No such file or directory: 'my-note.txt'
 # also I tried the one from the last exercise email.txt giving also file not found !!!

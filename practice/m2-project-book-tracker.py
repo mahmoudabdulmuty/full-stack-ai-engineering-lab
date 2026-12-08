@@ -92,7 +92,7 @@ for book in book_database:
 # note with add_book function it gives the good case output but with this error
 # when commenting the function, it's good without this error
 # Traceback (most recent call last):
-#   File "C:\Users\Mahmoud\Downloads\ai-python-tutor\practice\m2-project-book-tracker.py", line 86, in <module>
+#   File "practice\m2-project-book-tracker.py", line 86, in <module>
 #     f"{book['title']} by {book['author']} — {book['pages']} pages [{book['genre']}]"
 #        ~~~~^^^^^^^^^
 # TypeError: 'set' object is not subscriptable

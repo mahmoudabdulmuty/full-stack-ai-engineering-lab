@@ -66,7 +66,7 @@ Working notes for tutoring sessions.
 - Update records only when their evidence threshold is met, refresh the handoff at session close, and auto-open only artifacts actually created or materially changed.
 
 ## Workspace facts
-- Workspace root: `C:\Users\Mahmoud\Downloads\ai-python-tutor\`
+- Workspace root: `C:\Users\Mahmoud\Downloads\Projects\full-stack-ai-engineering-lab\`
 - Mission = "all of it": own AI tools, extend dev stack, understand LLM calls. Certificate DROPPED (M2 close, learner confirmed) — maybe later via subscription. Deeper driver: escape prompt-jockey mode, rebuild hands-on engineering muscle. Career target: remote Full-Stack AI Engineer roles (US/EU/Gulf) — full plan in `ROADMAP.md` (agreed M2 close; tutor tracks solo-project progression against it).
 - Folder map: `practice/` learner code, `LEARNER_NOTES.md` learner-owned retrieval notes, `reference/` consolidated cheatsheets and audits, `visualizers/` conditional concept labs, `assessments/` module reviews, `learning-records/`, `assets/`, `ROADMAP.md`, and `books/` (Chip Huyen's *AI Engineering* PDF — selective conceptual spine).
 - Build pattern for later assessments: reuse `../assets/styles.css` + `../assets/quiz.js`; quiz cards need `.mcq`/`.typed` classes and the `#scorebar` block.

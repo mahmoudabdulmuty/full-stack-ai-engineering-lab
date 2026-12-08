@@ -1,4 +1,4 @@
-/* ai-python-tutor quiz engine
+/* Full-Stack AI Engineering Lab quiz engine
    Reusable interactive component for assessment pages.
 
    HTML contract:
