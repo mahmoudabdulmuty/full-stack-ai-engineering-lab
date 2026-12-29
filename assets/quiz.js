@@ -8,6 +8,7 @@
                   <div class="explanation">…</div>
                 </div>
    - Typed card (open question): <div class="card typed" data-qid="q2">
+                  <p class="q">Explain your prediction.</p>
                   <textarea class="answer-box" rows="3"></textarea>
                   <button class="check">I'm done — check</button>
                   <div class="feedback"></div>
@@ -92,7 +93,12 @@
     var explanation = card.querySelector(".explanation");
     if (!box || !btn) return;
     var feedback = card.querySelector(".feedback");
-    box.setAttribute("aria-label", card.querySelector(".q").textContent);
+    var question = card.querySelector(".q")?.textContent.trim();
+    if (!question) {
+      question = "Missing question. This card needs a .q prompt.";
+      box.before(question);
+    }
+    box.setAttribute("aria-label", question);
     if (feedback) feedback.setAttribute("role", "status");
     btn.addEventListener("click", function () {
       if (card.dataset.answered) return;

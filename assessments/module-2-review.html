@@ -41,7 +41,7 @@
       <button class="option" data-correct="false"><code>IndexError</code></button>
     </div>
     <div class="feedback"></div>
-    <div class="explanation">Removal compacts the list: "b" moves to seat 0, "c" to seat 1. Positions are recalculated after every mutation.</div>
+    <div class="explanation">Only items after the removed one shift left. Here "b" moves to seat 0 and "c" to seat 1.</div>
   </div>
 
   <div class="card mcq" data-qid="m2q2">
@@ -121,7 +121,7 @@
       <ul class="keypoints">
         <li><code>prompt = f"... {reader['genre']} ... {reader['max']} ..."</code> — f prefix, quoted keys</li>
         <li><code>response = get_llm_response(prompt)</code> — the returning helper</li>
-        <li><code>print(response)</code> — print_llm_response would lose the stored value</li>
+        <li><code>print(response)</code> displays the stored value. Calling <code>print_llm_response(prompt)</code> starts another helper operation. Neither call erases <code>response</code>.</li>
       </ul>
     </div>
   </div>
@@ -137,7 +137,7 @@
       <button class="option" data-correct="false"><code>not True</code></button>
     </div>
     <div class="feedback"></div>
-    <div class="explanation">"5" + 5 raises TypeError (no arithmetic coercion). "5" == 5 is False (no comparison coercion). not True is False. "5" != 5 is True — they are genuinely different types.</div>
+    <div class="explanation">"5" + 5 raises TypeError because joining strings requires another string. The text "5" and the number 5 compare unequal, so "5" == 5 is False and "5" != 5 is True. not True is False.</div>
   </div>
 
   <div class="card mcq" data-qid="m2q9">
