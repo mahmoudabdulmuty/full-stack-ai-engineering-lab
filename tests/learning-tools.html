@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Learning tools regression checks</title>
+<!-- Serve locally from the repository root and open /tests/learning-tools.html. -->
+<pre role="status">Running…</pre>
+<iframe hidden title="Page under test"></iframe>
+<script type="module">
+const result = document.querySelector("pre");
+const frame = document.querySelector("iframe");
+const find = selector => frame.contentDocument.querySelector(selector);
+const all = selector => [...frame.contentDocument.querySelectorAll(selector)];
+const click = (...ids) => ids.forEach(id => find("#" + id).click());
+const text = id => find("#" + id).textContent;
+const load = path => new Promise(resolve => {
+  frame.onload = resolve;
+  frame.src = "../" + path + ".html";
+});
+let count = 0;
+function check(condition, message) {
+  if (!condition) throw Error(frame.src + " — " + message);
+  count++;
+}
+
+try {
+  await load("visualizers/files");
+  click("openWrite");
+  check(text("diskState") === "(empty)", "truncate on open");
+  click("writeNew", "writeNew", "readFile");
+  check(text("handleState").includes("position 6"), "write cursor");
+  check(text("diskState") === "NEWNEW" && text("modeNote").includes("not readable"), "two writes and wrong mode");
+  click("closeHandle", "openRead", "readFile");
+  check(text("memoryState") === "NEWNEW", "first read");
+  click("readFile");
+  check(text("memoryState") === '""', "EOF");
+  click("writeNew");
+  check(text("modeNote").includes("not writable"), "read-only handle");
+  click("closeHandle", "openRead", "readFile", "closeHandle", "readFile");
+  check(text("memoryState") === "NEWNEW" && text("modeNote").includes("ValueError"), "reopen and closed read");
+  click("next", "next", "next", "next", "next");
+  check(text("contentBox").includes("Cape Town") && all(".file-tile.done").length === 3, "last binding survives");
+  click("csvNext", "csvNext");
+  check(text("csvReaderState").includes("header pending"), "lazy CSV header");
+
+  await load("visualizers/list-seats");
+  find("#removeInput").value = "missing";
+  click("removeBtn");
+  check(text("log").includes("ValueError") && text("lenBadge") === "4", "missing value");
+  find("#appendInput").value = find("#removeInput").value = "Yamal";
+  click("appendBtn", "removeBtn");
+  check(all(".val").map(el => el.textContent).join() === "Cubarsí,Pedri,De Jong,Yamal", "first duplicate only");
+
+  await load("visualizers/loop-and-return");
+  check(!text("squadList").includes("✅"), "no comparison yet");
+  click("next", "next", "next", "next");
+  check(text("passInfo").includes('player = {"name": "Yamal"}'), "dictionary on pass two");
+  check(find("#next").disabled && text("squadList").includes("Pedri — ⛔ never reached"), "early return");
+  click("scenB", "next", "next", "next", "next", "next", "next");
+  check(text("funcStatus").includes("None") && all("#squadList div").every(el => el.textContent.includes("✅")), "no match");
+
+  for (const n of [1, 2]) {
+    await load("assessments/module-" + n + "-review");
+    const cards = all(".mcq");
+    const total = cards.length + all(".typed").length;
+    const order = () => all(".option").map(el => el.textContent).join("|");
+    const initial = order();
+    const score = (attempts, correct) => check(text("scoretext") ===
+      attempts + "/" + total + " attempted · " + correct + "/" + cards.length + " MCQs correct", "score");
+    find(".typed .check").click();
+    score(0, 0);
+    for (const card of all(".typed")) {
+      card.querySelector("textarea").value = 'f" .2f for append len get_llm_response if else later_tasks';
+      card.querySelector(".check").click();
+      check(card.querySelector(".feedback.review") && card.querySelector(".explanation.open"), "neutral self-review");
+    }
+    score(3, 0);
+    find('[data-correct="false"]').click();
+    find('[data-correct="true"]').click();
+    score(4, 0);
+    if (n === 1) find(".reveal").click();
+    // Force a rotation in this test frame so a valid random repeat cannot fail the check.
+    frame.contentWindow.Math.random = () => 0;
+    click("reset");
+    score(0, 0);
+    check(!find(".open, .show:not(.model-answer *), .option:disabled, textarea:read-only") && !find("textarea").value, "reset");
+    check(order() !== initial, "reshuffle");
+    for (const card of cards) {
+      check(card.querySelectorAll('[data-correct="true"]').length === 1, "one correct answer");
+      card.querySelector('[data-correct="true"]').click();
+    }
+    score(cards.length, cards.length);
+    if (n === 1) {
+      find('[data-qid="q3"] textarea').value = "f'{42.66666:.2f}'";
+      find('[data-qid="q3"] .check').click();
+      score(cards.length + 1, cards.length);
+      check(find('[data-qid="q3"] .feedback.review'), "valid alternate syntax also ungraded");
+    }
+  }
+  result.textContent = "PASS — " + count + " checks";
+} catch (error) {
+  result.textContent = "FAIL — " + error.message;
+  throw error;
+}
+</script>
