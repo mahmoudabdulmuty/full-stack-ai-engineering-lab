@@ -35,7 +35,7 @@
 
 <main>
   <p class="lead">
-    Core model: <strong>index = seat number, counting from 0</strong>. <code>append</code> builds a new seat at the end. <code>remove</code> demolishes a seat — and <em>everyone behind shifts forward</em>. The seats renumber. Always.
+    Indices start at 0. <code>append</code> adds a seat at the end. <code>remove</code> removes the first matching name and shifts later seats left. A missing name raises <code>ValueError</code>.
   </p>
 
   <h2 class="section">The squad</h2>
@@ -44,17 +44,17 @@
 
   <h2 class="section">Controls</h2>
   <div class="controls">
-    <input id="appendInput" placeholder="name to append">
+    <input id="appendInput" aria-label="Name to append" placeholder="name to append">
     <button id="appendBtn">append(name)</button>
-    <input id="removeInput" placeholder="name to remove">
+    <input id="removeInput" aria-label="Name to remove" placeholder="name to remove">
     <button id="removeBtn">remove(name)</button>
     <button id="resetBtn">Reset squad</button>
   </div>
 
-  <div class="log" id="log">Try: remove "Cubarsí" — then predict where "Yamal" sits BEFORE clicking anything else.</div>
+  <div class="log" id="log" role="status">Try removing "Cubarsí". Predict where "Yamal" will sit.</div>
 
   <div class="note">
-    <strong>The compaction rule:</strong> after <code>remove</code>, every seat after the demolished one shifts left and <strong>renumbers</strong>. Old seat numbers are worthless the moment the list changes — which is exactly why dictionaries (find by name) exist. This is the pain that M2L3 was built to cure.
+    <strong>The compaction rule:</strong> only seats after the removed item shift. An unsuccessful removal leaves the list unchanged.
   </div>
 
 </main>
@@ -77,7 +77,8 @@
     squad.forEach(function (name, i) {
       var d = document.createElement("div");
       d.className = "seat" + (flashIdx === i ? " " + mode : "");
-      d.innerHTML = '<span class="idx">seat ' + i + "</span>" + '<span class="val">' + name + "</span>";
+      d.innerHTML = '<span class="idx">seat ' + i + '</span><span class="val"></span>';
+      d.querySelector(".val").textContent = name;
       d.addEventListener("click", function () {
         log('Click: squad[' + i + '] holds "' + name + '" — zero-based counting.');
       });
@@ -87,7 +88,8 @@
   }
 
   function log(msg, isWarn) {
-    logEl.innerHTML = isWarn ? '<span class="warn">' + msg + "</span>" : msg;
+    logEl.textContent = msg;
+    logEl.classList.toggle("warn", Boolean(isWarn));
   }
 
   document.getElementById("appendBtn").addEventListener("click", function () {
@@ -101,7 +103,7 @@
   document.getElementById("removeBtn").addEventListener("click", function () {
     var v = document.getElementById("removeInput").value.trim();
     var idx = squad.indexOf(v);
-    if (idx === -1) { log('remove("' + v + '") — no seat holds that value. Nothing happened (no error).', true); return; }
+    if (idx === -1) { log("ValueError: list.remove(x): x not in list. The squad is unchanged.", true); return; }
     squad.splice(idx, 1);
     log('remove("' + v + '") — demolished seat ' + idx + ". Everyone behind SHIFTED LEFT and renumbered. Check the seat badges!");
     render(-1, "");
