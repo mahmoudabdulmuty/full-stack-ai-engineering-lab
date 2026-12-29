@@ -2,7 +2,7 @@
 
 Spaced retrieval schedule. Interval ladder per item: 1st review ~3 days → 2nd ~7 days → 3rd ~21–30 days → then fold into project work. Each review must use a genuinely new context/task, not renamed variables.
 
-Rule: each session opens with 0–1 due item as a 5–10 min warm-up BEFORE new material. Learner answers cold; tutor grades honestly; item only leaves the queue after passing on schedule.
+Use 0–1 relevant cold check within an existing session. Prefer current work over a separate warm-up. Dates indicate eligibility. Preserve the first answer and assistance, and retire an item only on the required delayed evidence.
 
 Rechecks should progressively increase transfer distance: unfamiliar domain or dataset → incomplete existing program → interacting concepts → deliberately inserted bug/edge case → ambiguous requirement where the learner chooses the relevant concepts. Do not reveal the bug category or failing line once debugging independence is being tested. Record meaningful hints/repair assistance so Guided is never mistaken for Independent.
 
@@ -10,7 +10,7 @@ Keep retrieval lean: schedule meaningful or fragile capabilities, not every synt
 
 ## Pending first reviews (seeded 2026-08-27)
 
-Module 4 Lesson 1 debrief closed on 2026-09-09. Select 0–1 eligible review per session; dates indicate eligibility, not mandatory extra sessions. For ties, choose the item relevant to current work, otherwise use table order. New-context tasks below remain delivery drafts.
+For ties, choose the item relevant to current work, otherwise use table order. New-context tasks below remain delivery drafts.
 
 | Item | Origin | Status | Warm-up task (new context) | Last result | Next due |
 |---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Scheduling clarification — 2026-09-08: a guided retry does not advance the col
 | Comparisons / if-else nesting / bool operators | awaiting first cold recheck | At the first real automation feature needing compound filtering; avoid a disconnected syntax drill. |
 | JS→Python method translation | recurring watchlist | At the first real automation implementation: given JS snippet, produce Python equivalent cold (`.toLowerCase`, `.trim`, ternary, spread vs `*unpack`) |
 | CWD-relative paths (Demonstrated 2026-08-27; Module 3 Q5 guided recheck 2026-09-05) | exact path-resolution model remains fragile | Eligible since 2026-09-08 (last guided attempt: 2026-09-05; last recorded self-recovery: 2026-08-27). Check from a third directory: learner writes the exact resolved path before running and repairs it without being reminded that CWD is prepended. |
-| `in`-on-strings case choice (weak-spot #4; still Demonstrated 2026-08-27 — M3L3 C4 demonstrated substring/stub behavior, not a valid label classifier) | first formal review | In the first real-provider normalization/filtering context, revisit case normalization and the tutor-identified label collision (`relevant` is also in `not relevant`); this is a planned review, not new learner evidence. |
+| `in`-on-strings case choice (weak-spot #4, Demonstrated 2026-08-27) | first formal review | [M3L3 C4](practice/m3l3-food-critics.py) demonstrated substring behavior. The stub echoes the instruction. Even a perfect `not relevant` reply contains `relevant`. At the first real-provider filtering task, check whole normalized labels and rejection of unexpected replies. Classifier correctness remains unverified. |
 | File mode + handle lifecycle (Demonstrated practical flow 2026-08-28; Module 3 Q6 guided recheck 2026-09-05) | Recalled that `"w"` empties the file, but exact truncation timing and `io.UnsupportedOperation` wrong-mode vs `ValueError` closed-handle distinction required direct teaching. | Eligible since 2026-09-08; last cold truncation pass: 2026-08-28, last guided attempt: 2026-09-05. Mixed-state check without named categories: infer mode, open/closed state, and exception from symptoms. |
 | Stale variables across consecutive loops (M3L4 C3) | targeted re-probe remains pending; Supplier Review used separate loop variables successfully with guidance | Fold into the existing Phase 1 real automation when it has consecutive processing loops. Have the learner trace and repair a stale-variable symptom without naming the cause. |
 | `csv.DictReader` input + context-manager lifetime (M3L5; Q8 guided rebuild 2026-09-05) | Supplier Review (2026-12-02): guided materialization worked. In the debrief, identified the closed-file error on retry after a hint about the caller and file state. | Eligible 2026-12-05. In a changed file-backed iterator context, predict when consumption occurs and explain who owns the open resource without hints. |

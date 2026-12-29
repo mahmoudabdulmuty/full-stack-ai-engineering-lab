@@ -1,5 +1,7 @@
 # Full-Stack AI Engineering Lab
 
+To resume learning, start with [START_HERE.md](START_HERE.md).
+
 A hands-on learning lab for building full-stack AI products. The work starts with Python, files, structured data, and APIs, then moves into automation, backend development, and frontend integration.
 
 ## The learning journey

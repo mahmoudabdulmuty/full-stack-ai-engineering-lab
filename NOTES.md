@@ -1,6 +1,6 @@
 # NOTES.md
 
-Working notes for tutoring sessions.
+Historical tutor notes. Earlier startup, browser, language, artifact and teaching rules are superseded by [AGENTS.md](AGENTS.md) and [START_HERE.md](START_HERE.md). Use [PROGRESS.md](PROGRESS.md#current-resume-pointer) to resume.
 
 ## Learner profile
 - Frontend developer, 4 years: Vue 3 + Quasar + Pinia, LIGHT TypeScript (types only, not full TS). Strong on programming concepts, JS/TS analogies are the fastest route to understanding. NOT a Next.js/React dev (profile corrected at M2 close).
