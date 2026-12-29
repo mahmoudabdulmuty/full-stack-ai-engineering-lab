@@ -6,7 +6,7 @@ Source: DeepLearning.AI "Comparing data in Python" + "Helping AI make decisions"
 - Only two values: `True` / `False` — **capitalized** (JS: lowercase).
 - `type(True)` → `<class 'bool'>`.
 
-## Comparison operators (each returns a bool)
+## Comparing numbers and strings
 ```python
 age > other_age     # strictly greater
 age < other_age     # strictly less
@@ -17,7 +17,7 @@ a != b              # not equal
 ```
 - Comparisons are values: `is_oldest = modric_age > vini_age` stores the bool.
 - Works on strings too: `"starter" == "Starter"` → `False` (case-sensitive, char-by-char).
-- **No coercion**: `"5" == 5` → `False`. Python never guesses across types.
+- **Mixed types** — `"5" == 5` is `False`, while `5 == 5.0` is `True`. Trying to order a string and an integer with `"5" < 5` raises `TypeError`.
 
 ## Assignment vs equality (the big one)
 - `=` assigns (statement only — can't live inside expressions).

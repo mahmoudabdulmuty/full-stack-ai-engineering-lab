@@ -21,8 +21,8 @@ Reads like English: *"for each task in tasks, print the LLM response for that ta
 
 ## Loop variable mental model
 - The variable holds the **VALUE**, not the index. No C-style `for (let i = 0; ...)` — `range()`/`enumerate()` come much later.
-- First pass: `task == tasks[0]`. Last pass: the final element. 100 items → 100 passes.
-- **No block scope.** The variable is ordinary; after the loop it still exists, holding the last value. (JS `const` in `for...of` is scoped to the braces and gone — Python is different.)
+- In a full traversal of a nonempty list, the first pass binds `task` to `tasks[0]` and the last to the final item.
+- **No loop scope.** The last assignment remains in the surrounding scope. An empty iterable makes no assignment. A previous binding survives. With no existing binding, reading the name at module level raises `NameError`. See the [Python for statement](https://docs.python.org/3/reference/compound_stmts.html#the-for-statement).
 
 ## Indentation is membership
 ```python
@@ -30,7 +30,7 @@ for flavor in ice_cream_flavors:
     prompt = f"Write a captivating description for {flavor}"
     print_llm_response(prompt)
 ```
-Both lines run on every pass, each with a fresh `flavor`. Un-indent the last line and it runs **once, after the loop**, holding the **last** prompt — no error, silently wrong.
+Both indented lines run on each pass. Moving the print outside the loop uses only the last prompt for nonempty input. With empty input, the loop creates no prompt and an earlier value could be reused accidentally.
 
 ## Accumulator pattern (build a list with a loop)
 ```python
@@ -45,7 +45,7 @@ for flavor in ice_cream_flavors:
 
 ## Scope
 - Python has module scope (≈ global) and function scope. **No block scope** — `for`/`if`/`while` never create one.
-- A variable assigned inside a loop is visible after it. (`global`/`nonlocal` are edge cases; not in this lesson.)
+- Check whether the assignment actually ran, especially with empty input or conditional branches.
 
 ## JS → Python
 | JS | Python |

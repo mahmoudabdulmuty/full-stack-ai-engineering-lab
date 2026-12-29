@@ -3,7 +3,7 @@
 Source: DeepLearning.AI "Prioritizing tasks with dictionaries and AI" (Andrew Ng).
 
 ## What a dictionary is
-A single variable holding **key–value pairs**. The Python equivalent of a JS object — find by **name**, not by position.
+A dictionary holds **key–value pairs**. Look up a value by its key, which can be a string or an integer, for example.
 
 ## Creating
 ```python
@@ -84,7 +84,7 @@ for task in prioritized_tasks["high priority"]:
 | `for (const k in obj)` | `for k in dict:` (iterates keys) |
 
 ## Common errors
-- `dict[0]` → KeyError — no index positions, only keys
+- `d[0]` looks up the integer key `0`. With `d = {"first": 7, 0: "works"}` it returns `"works"`. A missing key raises `KeyError`.
 - Missing key → KeyError — not `undefined`, use `.get()` or `in`
 - Forgetting quotes on string keys → NameError (looks for variable)
 

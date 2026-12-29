@@ -188,6 +188,7 @@ pre.code code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; 
 .feedback { display: none; margin-top: .8rem; padding: .7rem .9rem; border-radius: 8px; font-size: .9rem; }
 .feedback.ok { display: block; background: var(--good-soft); color: var(--good); }
 .feedback.no { display: block; background: var(--bad-soft); color: var(--bad); }
+.feedback.review { display: block; background: var(--field); color: var(--ink); }
 
 .explanation {
   display: none;

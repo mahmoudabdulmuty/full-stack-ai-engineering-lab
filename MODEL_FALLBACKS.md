@@ -40,15 +40,15 @@ Provider notes:
 
 When the preferred model is unavailable:
 
-1. Stay on the **same current lesson, practice file, and exact next action** from the handoff. Do not open a parallel curriculum, project, assessment, or weak-point track.
+1. Preserve the current objective and activity mode from [the durable pointer](PROGRESS.md#current-resume-pointer).
 2. Choose a fallback from the same workload row above. Prefer an agent with repository and terminal access over a stronger chat-only model.
 3. Give the fallback this opener:
 
-   > Read `START_HERE.md` and follow its lean bootstrap. Resume the current handoff and current practice file only. Preserve Training Mode: Mahmoud writes challenge code and gives the first prediction, diagnosis, design, and explanation. Use one hint at a time. Do not promote evidence without inspecting and running the learner's code.
+   > Follow START_HERE.md and the current resume pointer in PROGRESS.md. Preserve ownership and evidence conditions. Inspect and run the learner's implementation before grading it.
 
 4. Before trusting it for tutoring or assessment, confirm that it can state the current position, live weak point, and exact next action; preserve learner ownership; run the relevant code; grade code/prediction/explanation separately; and keep Guided distinct from Independent.
 5. Keep only one tutor as the active editor/grader. A second model may review a major decision, but it must not maintain a competing progress record.
-6. If no suitable model is available, continue only work already defined in the handoff: learner-written code, predictions, local execution, selective course material, tests, or a debrief from memory. Queue review for later. Do not invent extra practice merely to fill the 15–20-hour week.
+6. Without a suitable tutor, continue only the established activity and defer grading. Do not add filler work.
 
 Switching providers never changes the evidence gates, the current roadmap, or the ownership boundary with the Senior Engineering Growth Lab.
 

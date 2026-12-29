@@ -1,18 +1,17 @@
 # PROGRESS.md
 
-Evidence-based progress tracking. Updated every session close. Source hierarchy: this file > NOTES.md history sections.
-
-Last updated: 2026-12-08 · Current phase: **Phase 1 personal automation in Training Mode**
-
-Current state: **The authenticated DeepLearning.AI M1–M4 course sequence is complete.** Module 4 Lessons 1–6 and the Module 3 comprehensive assessment were closed as Guided. The Module 3 Supplier Review ran successfully with all four predictions confirmed. Guided implementation and a prompted CSV lifetime retry leave independent integration and retention unverified.
+Technical capability and resume authority. Historical session entries describe their original dates.
 
 ## Current resume pointer
 
-- Completed the learner-owned Supplier Review in `practice/cold_m3_supplier_review.py`. See `learning-records/0019-m3-cold-supplier-review-guided.md` for execution, prediction, and debrief evidence.
-- Phase 1 automation: turn short notes into action lists. The guided first session defined one example and verified the exact deadline check against two pretend responses in `practice/training.py`. See `learning-records/0020-phase1-action-list-contract-guided.md`.
-- Exact next action: have Mahmoud sketch the path from a saved note through one budget-capped provider call, Python validation, and saved output. Ask him to choose the first implementation step and say what should happen if the response is unusable. Keep the existing phase exit evidence requirements.
-- Keep the CSV lifetime and string accumulation rechecks in the spaced queue. Do not restart the course or insert a duplicate Module 3 assessment.
-- This durable pointer governs recovery if the temporary handoff is missing or stale. Historical session-log next actions below describe their original dates.
+Resume updated 2026-12-29 · **Phase 1 personal automation in Training Mode** · No new assessment.
+
+**The authenticated DeepLearning.AI M1–M4 course sequence is complete.** Module 4 Lessons 1–6 and the Module 3 comprehensive assessment were closed as Guided. The Module 3 Supplier Review ran successfully with all four predictions confirmed. Guided implementation and a prompted CSV lifetime retry leave independent integration and retention unverified.
+
+- **Last verified work.** [Supplier Review](learning-records/0019-m3-cold-supplier-review-guided.md) and [action-list contract](learning-records/0020-phase1-action-list-contract-guided.md) closed Guided. The two mock responses in [training.py](practice/training.py) differ only by deadline. Friday failed and Thursday passed for this example.
+- **Decision, 28 December.** In “Phase 1 action-list automation sketch”, Mahmoud chose to read the original note first and to keep the last good checklist if a response is unusable. No new implementation was observed. Do not ask him to choose again.
+- **Next action.** Inspect `practice/meeting_note.txt` and `practice/training.py`. The note was absent and the script still contained only fixtures at the last check. Review any new attempt first. Otherwise Mahmoud creates the note and writes the read-and-print step himself, predicting the meaningful file behavior before running it. The original two lines are “Sara will send the floor plan by Thursday.” and “The team discussed desk colors.”
+- **Watch.** Keep source text, provider response and saved output distinct. Later work still needs the remaining flow design, bounded call, validation, failure handling, tests and safe persistence. Keep CSV lifetime, stale variables and multi-item accumulation in [the queue](REVIEW_QUEUE.md). No course restart or repeat M3 assessment. No Growth context required for this step.
 
 ## Capability ledger
 
@@ -67,7 +66,7 @@ For recurring foundational skills, record only useful qualitative signals: abili
 
 1. **CWD-relative path reasoning** — self-recovered once (2026-08-27). In Module 3 assessment Q5 on 2026-09-05, learner correctly distinguished root-versus-`practice` success and repaired the relative path to `data/tokyo.txt`, but needed a focused hint and then direct explanation to spell out the duplicated `practice/practice/data/tokyo.txt` resolution. Keep the exact CWD-plus-relative-path model in spaced review.
 2. **JS→Python leak class under pressure** — `.toLowerCase()`→`.lower()`, `{a,b}` shorthand/set-literal, early-return-in-loop (0007). Re-probe at module review with changed inputs.
-3. **Predict-before-run discipline** — standard since M2L5; keep enforcing inline prediction comments.
+3. **Prediction quality** — use predictions when behavior is uncertain or a state transition matters. Compare with the observed outcome.
 4. **Case-choice before `in`-checks on strings** — D5: predicted "2 matches" for `"a" in item.lower()` because "GAMMA" has no lowercase `a`; forgot the check runs on the **lowered copy**. Recheck later in a changed real-provider normalization/filtering context as scheduled in `REVIEW_QUEUE.md`.
 5. **Stale variables across successive loops** — M3L4 C3 initially used C2's `content` and `fileName`, causing every prompt/label to appear as Tokyo. Learner repaired prompt content first, then the label after output-based tracing. Re-probe with a changed two-loop task.
 6. **File-handle mode/lifecycle and truncation timing** — M3L4 C4 first read from a `"w"` handle (`UnsupportedOperation`), then read after closing it (`ValueError`). Final version correctly closes the writer and reopens in `"r"`. In the later note debrief, learner twice predicted `OLD` survives when a crash occurs after `open(..., "w")` but before `.write()`; direct explanation established that opening in `"w"` truncates immediately. Re-probe cold.

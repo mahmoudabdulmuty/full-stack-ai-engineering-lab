@@ -1,6 +1,6 @@
 # CURRICULUM_MAP.md
 
-Goal → source → capability → project-evidence map. Governed by the lean tutor bootstrap, evidence ladder, and `ROADMAP.md`. Revisit at module/phase retrospectives; run market calibration only when useful, roughly every 4–6 weeks or at a major boundary.
+Use this phase map for prerequisites and evidence at milestones. [ROADMAP.md](ROADMAP.md) sets the sequence and [PROGRESS.md](PROGRESS.md#current-resume-pointer) owns current activity.
 
 ## North star
 
@@ -10,7 +10,7 @@ Full-Stack AI Product Engineer who can independently clarify, build, debug, test
 
 | Roadmap phase | Target capabilities | Primary source | Required evidence | Status |
 |---|---|---|---|---|
-| 1. Python core + local automation | Python semantics, debugging discipline, files/data, functions/modules, real budget-capped model call | DeepLearning.AI M1–M4; official Python/provider docs on demand | Cold retention + reproducible personal automation with regression tests, validation/failure handling, and a baseline usefulness check | 🔄 IN PROGRESS (M1–M4 complete; Supplier Review closed as Guided; personal automation active) |
+| 1. Python core + local automation | Python semantics, debugging discipline, files/data, functions/modules, real budget-capped model call | DeepLearning.AI M1–M4; official Python/provider docs on demand | Cold retention + reproducible personal automation with regression tests, validation/failure handling, and a baseline usefulness check | [See progress](PROGRESS.md#current-resume-pointer) |
 | 2. Production backend | HTTP, FastAPI, Pydantic, SQL/PostgreSQL, practical ORM use, pytest, configuration/secrets, errors/logging, Docker, basic CI/CD/deployment/security | Current official documentation, taught through one project | Tested public API with explicit database evidence, a thin Vue/Quasar slice, logs, visible failures, and baseline deployment security | ⬜ |
 | 3. AI application patterns | structured outputs, validation, streaming, retries, cost/latency, evaluation; retrieval/tools/agents only when justified | Current provider docs + selected durable *AI Engineering* concepts | Measured AI feature with held-out evaluation, controlled failures, and defensible architecture | ⬜ |
 | 4. Product frontend | full-stack contracts, streaming UX, end-to-end debugging, product-quality Vue interface | Existing Vue skill + current provider/browser docs | Deployed full-stack product, demo, README, architecture walkthrough | ⬜ |
@@ -20,8 +20,7 @@ Portfolio quality and `CAREER_EVIDENCE.md` run across phases rather than forming
 
 ## Evidence and independence rules
 
-- Meaningful capabilities use: **Introduced → Guided → Independent → Retained → Integrated → Production Evidence**.
-- A Guided result cannot be promoted by completion alone. Independent requires a changed-context solution without implementation help; Retained requires later cold retrieval; Integrated requires combination with other capabilities; Production Evidence requires credible tested/deployed work.
+- Use the [technical capability ladder](PROGRESS.md#capability-ledger). A Guided result stays Guided until separate evidence supports a higher level.
 - Correctness and fluency are separate. Track ability to start, hint count, trial-and-error, explanation clarity, and retrieval effort qualitatively; never use stressful speed tests.
 - Each major phase should eventually cover: **Learn → Practice → Consolidate → Build → Explain → Ship**. Daily lessons do not need all six stages.
 - `PROGRESS.md` is the capability truth; `REVIEW_QUEUE.md` drives retrieval; learning records preserve evidence; `CAREER_EVIDENCE.md` records only meaningful employer-facing milestones.
@@ -36,7 +35,7 @@ Use the gaps—not calendar time—to choose reinforcement and application-readi
 
 ## Source hierarchy (binding)
 
-1. **Active curriculum spine:** DeepLearning.AI "AI Python for Beginners" — authenticated transcripts/notebooks remain the curriculum source; videos are used selectively when they materially improve understanding.
+1. **Course reference.** DeepLearning.AI "AI Python for Beginners" is complete. Use authenticated transcripts or notebooks for course-specific questions.
 2. **Conceptual spine:** Chip Huyen's *AI Engineering* PDF — selected only when a project or phase needs the concept; never treated as current API documentation.
 3. **Changing technical facts:** official docs (Python, FastAPI, Pydantic, providers, deployment) — always wins over memory/books when they conflict; flag outdated material explicitly when found.
 4. **Project evidence:** a resource is useful only when it improves an independently built, tested, explainable artifact.

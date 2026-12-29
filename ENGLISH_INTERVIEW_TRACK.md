@@ -1,24 +1,12 @@
-# Professional English for Engineering — Parallel Track
-
-This track runs alongside the Python curriculum. It is not a separate grammar course. Its purpose is to help Mahmoud explain code, reasoning, bugs, and design decisions clearly in interviews, engineering meetings, and conversations with clients or other business stakeholders.
+# Professional English for Engineering
 
 ## Language agreement
 
-- The tutor always replies in English, even when Mahmoud writes in Arabic.
-- Mahmoud may use Arabic when it is the clearest way to express a difficult thought.
-- When that happens, the tutor understands the idea, gives a natural English version, and continues the technical discussion in English.
-- Do not correct every language mistake. Correct one high-value issue at a time so Python practice keeps moving.
-- Prefer clear, simple English over impressive vocabulary.
+Follow [the teaching contract](START_HERE.md#teaching-contract). Use clear English for technical practice and communication. Welcome Egyptian Arabic for complex explanations, coaching and reflection. Keep the English terms and adapt to explicit language requests. Career Intelligence handles application-specific interviews.
 
-## Routine inside each Python lesson
+## Integrated practice
 
-1. **Warm-up explanation:** Mahmoud explains one previously learned idea in two or three English sentences.
-2. **Prediction:** Before running code, he predicts the result in English.
-3. **Debug narration:** When something fails, he explains what he expected, what happened, and what he will inspect next.
-4. **Interview answer:** At the end of the lesson, he gives a 60–90 second answer about the main concept.
-5. **Focused feedback:** Grade technical accuracy and English clarity separately. Give one improved phrase or sentence pattern, then let him try again.
-
-This full routine is appropriate for substantive lessons during fundamentals. For trivial continuations, use only the communication action that adds learning value. As technical independence grows, rotate from explanation drills toward requirements, reviews, architecture, incidents, demos, and stakeholder conversations.
+Choose a communication task that serves the work, such as explaining a decision, predicting an uncertain result, narrating a diagnosis or giving a short walkthrough. Separate technical accuracy from English clarity. Offer one useful phrase or correction when appropriate. Skip extra drills on routine continuations.
 
 ## Interview answer structure
 
@@ -73,7 +61,7 @@ These phrases are a professional way to keep speaking instead of freezing.
 
 ## Module checkpoint
 
-At the end of each Python module, run a short mock interview:
+When a short technical check adds value at a milestone, select from these prompts:
 
 - Two concept questions.
 - One code-reading or prediction question.
@@ -142,6 +130,6 @@ Keep the practice relevant to engineering work. Avoid generic corporate vocabula
 
 Technical accuracy and English clarity are always graded separately. Correct only one high-value language issue at a time unless Mahmoud explicitly asks for a deeper language review.
 
-## Current focus
+## Vocabulary
 
-Start with the vocabulary already active in Module 3: file path, file handle, mode, context manager, in-memory value, parser, iterator, dictionary row, filtering, `KeyError`, and `IndexError`. Use those concepts for both interview answers and short meeting-style explanations.
+Use terms from the current implementation. For example, a file exercise may distinguish a path, open handle, in-memory string and lazy iterator.

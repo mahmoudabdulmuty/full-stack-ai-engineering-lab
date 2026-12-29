@@ -15,7 +15,7 @@ Source: DeepLearning.AI "AI Python for Beginners" (Andrew Ng), Module 1.
 | bool | `True` / `False` (capital letters!) | `true` / `false` |
 
 - `"""triple quotes"""` and `'''single triple'''` are identical.
-- **No silent coercion**: `"1" + 1` raises `TypeError` (JS would say `"11"`). Python fails loud.
+- **Strings and numbers** — `"1" + 1` raises `TypeError` (JS gives `"11"`). Mixed numbers work, e.g. `1 + 1.5` gives `2.5`.
 
 ## Variables
 - `snake_case` convention: `player_name`, `book_copies`.
@@ -69,7 +69,8 @@ Rule: need the value → `get_llm_response`. Just showing → `print_llm_respons
 | `let x = 5` | `x = 5` |
 | `"text " + x` | `f"text {x}"` |
 | `arr.push(x)` | `list.append(x)` |
-| `arr.splice(i, 1)` | `list.remove(value)` |
+| `arr.splice(i, 1)` at a valid index | `del items[i]` or `items.pop(i)` to get the removed item |
+| Remove the first matching value | `items.remove(value)` raises `ValueError` if absent |
 | `x++` | `x += 1` |
 | `null` / `undefined` | `None` |
 | `{ a, b }` destructure import | `from m import a, b` |

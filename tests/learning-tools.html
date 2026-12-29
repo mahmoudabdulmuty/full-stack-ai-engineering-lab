@@ -1,0 +1,184 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Learning tools regression checks</title>
+<!-- Serve locally from the repository root and open /tests/learning-tools.html. -->
+<pre role="status">Running…</pre>
+<iframe hidden title="Page under test"></iframe>
+<script type="module">
+const result = document.querySelector("pre");
+const frame = document.querySelector("iframe");
+const find = selector => frame.contentDocument.querySelector(selector);
+const all = selector => [...frame.contentDocument.querySelectorAll(selector)];
+const click = (...ids) => ids.forEach(id => find("#" + id).click());
+const text = id => find("#" + id).textContent;
+const load = path => new Promise(resolve => {
+  frame.onload = resolve;
+  frame.src = "../" + path + ".html";
+});
+let count = 0;
+function check(condition, message) {
+  if (!condition) throw Error(frame.src + " — " + message);
+  count++;
+}
+
+try {
+  await load("visualizers/files");
+  click("openWrite");
+  check(text("diskState") === "(empty)", "truncate on open");
+  click("writeNew", "writeNew", "readFile");
+  check(text("handleState").includes("position 6"), "write cursor");
+  check(text("diskState") === "NEWNEW" && text("modeNote").includes("not readable"), "two writes and wrong mode");
+  click("closeHandle", "openRead", "readFile");
+  check(text("memoryState") === "NEWNEW", "first read");
+  click("readFile");
+  check(text("memoryState") === '""', "EOF");
+  click("writeNew");
+  check(text("modeNote").includes("not writable"), "read-only handle");
+  click("closeHandle", "openRead", "readFile", "closeHandle", "readFile");
+  check(text("memoryState") === "NEWNEW" && text("modeNote").includes("ValueError"), "reopen and closed read");
+  click("next", "next", "next", "next", "next");
+  check(text("contentBox").includes("Cape Town") && all(".file-tile.done").length === 3, "last binding survives");
+  click("csvNext", "csvNext");
+  check(text("csvReaderState").includes("header pending"), "lazy CSV header");
+  click("csvWrong");
+  check(text("csvReaderState").includes("characters"), "CSV string mistake");
+  click("csvNext");
+  check(text("csvListState") === '[{Name: "Ali", Team: "Al Ahly"}]', "recover first row");
+  click("csvNext");
+  check(text("csvReaderState") === "exhausted" && text("csvHandleState").includes("EOF"), "CSV exhausted");
+  click("csvNext");
+  check(find("#csvNext").disabled && text("csvHandleState").includes("closed") &&
+    /Ali.*Omar.*Youssef/s.test(text("csvListState")), "rows survive close");
+  click("csvWrong", "csvReset");
+  check(find("#csvPrev").disabled && !find("#csvNext").disabled && text("csvListState") === "[]" &&
+    text("csvReaderState") === "—" && text("csvHandleState") === "closed", "CSV reset");
+
+  await load("visualizers/list-seats");
+  find("#removeInput").value = "missing";
+  click("removeBtn");
+  check(text("log").includes("ValueError") && text("lenBadge") === "4", "missing value");
+  find("#removeInput").value = find("#appendInput").value = " Yamal ";
+  click("removeBtn");
+  check(text("log").includes("ValueError") && text("lenBadge") === "4", "spaces matter");
+  click("appendBtn");
+  check(all(".val").at(-1).textContent === " Yamal ", "append preserves spaces");
+  click("removeBtn");
+  check(text("lenBadge") === "4" && !find("#log.warn"), "exact removal");
+  find("#appendInput").value = find("#removeInput").value = "Yamal";
+  click("appendBtn", "removeBtn");
+  check(all(".val").map(el => el.textContent).join() === "Cubarsí,Pedri,De Jong,Yamal", "first duplicate only");
+  const seats = all("button.seat");
+  check(seats.length === 4 && seats.every(s => s.tabIndex === 0 && !s.disabled), "native focusable seats");
+  seats[1].click();
+  check(text("log").includes('squad[1] holds "Pedri"'), "updated seat index");
+
+  await load("visualizers/loop-and-return");
+  check(!text("squadList").includes("✅"), "no comparison yet");
+  click("next", "next", "next", "next");
+  check(text("passInfo").includes('player = {"name": "Yamal"}'), "dictionary on pass two");
+  check(find("#next").disabled && text("squadList").includes("Pedri — ⛔ never reached"), "early return");
+  click("scenB", "next", "next", "next", "next", "next", "next");
+  check(text("funcStatus").includes("None") && all("#squadList div").every(el => el.textContent.includes("✅")), "no match");
+
+  // Choose by question and displayed content, independently of the quiz answer flags.
+  const answers = {
+    q1: "<class 'float'>", q4: "player_name",
+    q5: "First prints Salah 11; the second raises a TypeError",
+    q6: "7 and 3", q7: "Al Ahly goalll! then None",
+    q8: 'A tuple — one value, ("wins", 30)', q10: "get_llm_response(prompt)",
+    m2q1: '"c" — everything shifted left', m2q2: "None — the return value of append",
+    m2q3: '"z" — persists holding the last value', m2q5: 'd["a"]',
+    m2q6: '"200" — frozen at definition', m2q8: '"5" != 5',
+    m2q9: "TypeError — parsed as a keyword argument", m2q10: "Flush-left, after the loop",
+    m2q11: "return player inside if, return None after the loop"
+  };
+  const options = card => [...card.querySelectorAll(".option")];
+  const choose = (card, answer) => options(card).find(o => o.textContent.trim() === answer);
+  for (const n of [1, 2]) {
+    await load("assessments/module-" + n + "-review");
+    const cards = all(".mcq");
+    const total = n === 1 ? 10 : 12;
+    check(cards.length === total - 3 && new Set(cards.map(c => c.dataset.qid)).size === cards.length &&
+      all(".typed").length === 3, "question inventory");
+    const sets = () => cards.map(c => options(c).map(o => o.textContent).sort());
+    const original = sets();
+    const order = () => all(".option").map(el => el.textContent).join("|");
+    const initial = order();
+    const score = (attempts, correct) => check(text("scoretext") ===
+      attempts + "/" + total + " attempted · " + correct + "/" + cards.length + " MCQs correct", "score");
+    find(".typed .check").click();
+    score(0, 0);
+    check(find(".typed .feedback.no").textContent.includes("Enter an answer") &&
+      !find(".typed .explanation.open"), "empty answer stays open for editing");
+    for (const card of all(".typed")) {
+      check(card.querySelector("textarea").getAttribute("aria-label") === card.querySelector(".q").textContent.trim(),
+        "typed prompt label");
+      card.querySelector("textarea").value = 'f" .2f for append len get_llm_response if else later_tasks';
+      card.querySelector(".check").click();
+      check(card.querySelector(".feedback.review") && card.querySelector(".explanation.open"), "neutral self-review");
+    }
+    score(3, 0);
+    const first = find(n === 1 ? '[data-qid="q1"]' : '[data-qid="m2q1"]');
+    const wrong = choose(first, n === 1 ? "3.14" : "IndexError");
+    wrong.click();
+    check(wrong.classList.contains("is-wrong") && first.querySelector(".feedback.no") &&
+      first.querySelector(".explanation.show") && options(first).every(o => o.disabled), "wrong answer feedback and lock");
+    choose(first, answers[first.dataset.qid]).click();
+    score(4, 0);
+    if (n === 1) {
+      for (const toggle of [find(".reveal"), find(".reveal-trap")]) {
+        const target = find("#" + toggle.getAttribute("aria-controls"));
+        for (const open of [true, false, true]) {
+          toggle.click();
+          check(target.classList.contains("open") === open && toggle.getAttribute("aria-expanded") === String(open) &&
+            toggle.textContent.startsWith(open ? "Hide" : "Reveal"), "disclosure state");
+        }
+      }
+      const labels = all(".checklist label");
+      labels.forEach(label => label.click());
+      check(labels.length === 4 && labels.every(label => label.textContent.trim() && label.control.checked) &&
+        all(".checklist input:checked").length === 4, "four working checklist labels");
+    }
+    // Force a rotation in this test frame so a valid random repeat cannot fail the check.
+    frame.contentWindow.Math.random = () => 0;
+    click("reset");
+    score(0, 0);
+    check(!find('.open, .show:not(.model-answer *), .option:disabled, textarea:read-only, .check:disabled, input:checked, [aria-expanded="true"]') &&
+      all("textarea").every(box => !box.value) && all(".feedback").every(fb => !fb.textContent), "reset");
+    check(order() !== initial, "reshuffle");
+    click("reset");
+    score(0, 0);
+    check(JSON.stringify(sets()) === JSON.stringify(original), "options preserved per question across resets");
+    for (const card of cards) {
+      const id = card.dataset.qid;
+      const answer = choose(card, answers[id]);
+      check(answer && options(card).length === 4 && options(card).every(o =>
+        o.dataset.correct === String(o === answer)), "answer key " + id);
+      answer.click();
+      check(answer.classList.contains("is-correct") && card.querySelector(".feedback.ok").textContent === "Correct.",
+        "correct feedback " + id);
+    }
+    score(cards.length, cards.length);
+    if (n === 1) {
+      find('[data-qid="q3"] textarea').value = "f'{42.66666:.2f}'";
+      find('[data-qid="q3"] .check').click();
+      score(cards.length + 1, cards.length);
+      check(find('[data-qid="q3"] .feedback.review'), "valid alternate syntax also ungraded");
+    }
+  }
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    frame.srcdoc = '<div class="typed"><textarea class="answer-box"></textarea><button class="check">Check</button></div>' +
+      '<span id="scoretext"></span><button id="reset">Reset</button><script src="../assets/quiz.js"><\/script>';
+  });
+  check(find(".typed").textContent.includes("Missing question") &&
+    find("textarea").getAttribute("aria-label").includes("Missing question"), "missing prompt reported");
+  find("textarea").value = "test";
+  click("reset");
+  check(!find("textarea").value && text("scoretext").startsWith("0/1"), "missing prompt does not break initialization");
+  result.textContent = "PASS — " + count + " checks";
+} catch (error) {
+  result.textContent = "FAIL — " + error.message;
+  throw error;
+}
+</script>
