@@ -61,8 +61,11 @@ file = open(path, mode, encoding="utf-8")
 | `"w"` | Write/replace text | **Truncated immediately at `open()`** | Created | `.write()` |
 | `"a"` | Append text | Preserved; writes go to end | Created | `.write()` |
 | `"x"` | Create only | `FileExistsError` | Created | `.write()` |
-| `"b"` suffix | Binary data, e.g. `"rb"` | Preserved | Depends on base mode | bytes, not strings |
-| `"+"` suffix | Read and write, e.g. `"r+"` | Preserved initially | Depends on base mode | Both; cursor rules matter |
+
+Choose the base mode first. It determines whether Python creates, preserves or truncates the file. Only append modes such as `"a"` and `"a+"` send writes to the end automatically.
+
+- Add `b` for bytes instead of text. `"rb"` reads bytes. **`"wb"` truncates an existing file as soon as it opens.**
+- Add `+` to read and write. `"r+"` requires an existing file and preserves it initially, but writing from the start can overwrite data. **`"w+"` truncates immediately** or creates a missing file. `"x+"` still fails if the file exists.
 
 For current course work, master `"r"`, `"w"`, and `"a"`; recognize the others for interviews.
 

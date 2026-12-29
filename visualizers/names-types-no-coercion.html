@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visualizer — Names, Types & No Coercion</title>
+<title>Visualizer — Names, Types & Mixed Values</title>
 <link rel="stylesheet" href="../assets/styles.css">
 <style>
   .bind-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
@@ -35,14 +35,14 @@
 
 <header class="masthead">
   <div class="wrap">
-    <h1>Visualizer — Names, Types & No Coercion</h1>
-    <p class="sub">Module 1. A variable is a name tag, not a box. And Python never guesses across types.</p>
+    <h1>Visualizer — Names, Types & Mixed Values</h1>
+    <p class="sub">Module 1. Follow a name tag as it moves between values.</p>
   </div>
 </header>
 
 <main>
   <p class="lead">
-    Core model: <code>x = 5</code> hangs a <strong>name tag on a value</strong>. Reassigning moves the <em>tag</em> to a different box — the old box is orphaned. And when two types meet in an operation, Python refuses to guess: <strong>compare → False, arithmetic → crash</strong>.
+    <code>x = 5</code> hangs a <strong>name tag on a value</strong>. Reassigning moves the tag. The string <code>"5"</code> and the number <code>5</code> compare unequal, and adding them raises <code>TypeError</code>. Different numeric types can work together. <code>5 == 5.0</code> is <code>True</code> and <code>1 + 1.5</code> gives <code>2.5</code>.
   </p>
 
   <div class="bind-grid">
@@ -66,7 +66,7 @@
     </div>
 
     <div class="panel">
-      <h4>The no-coercion court</h4>
+      <h4>Strings and numbers</h4>
       <div class="btn-col">
         <button id="eqBtn">"5" == 5</button>
         <button id="plusBtn">"5" + 5</button>
@@ -75,7 +75,7 @@
       <div class="logline" id="courtLog">
         <span class="step"><span class="t">—</span>Press a button. Predict first: False, "55", or a crash?</span>
       </div>
-      <div class="vs">In <strong>JS</strong>: <code>"5" == 5</code> → true (coerces!) and <code>"5" + 5</code> → "55". Python does neither. It fails loud instead of guessing wrong.</div>
+      <div class="vs">In <strong>JS</strong>, <code>"5" == 5</code> gives true and <code>"5" + 5</code> gives "55". Python does no automatic string-to-number conversion here.</div>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
 </main>
 
 <footer>
-  Full-Stack AI Engineering Lab — interactive component · pairs with Module 1 (variables, types, no coercion).
+  Full-Stack AI Engineering Lab — interactive component · pairs with Module 1 (variables and types).
 </footer>
 
 <script>
@@ -139,7 +139,7 @@
     crashBox.classList.add("show");
     courtLog.innerHTML =
       '<span class="step"><span class="t">1.</span><code>"5" + 5</code> — arithmetic across two types.</span>' +
-      '<span class="step"><span class="t">2.</span>Adding needs a decision: math or glue? Python refuses to guess → <strong>crash</strong>.</span>' +
+      '<span class="step"><span class="t">2.</span>String concatenation needs another string. The integer causes a <strong>TypeError</strong>.</span>' +
       '<span class="step"><span class="t">3.</span>JS would say <strong>"55"</strong>. Python fails loud — the bug surfaces HERE, not three screens later.</span>';
   });
 })();

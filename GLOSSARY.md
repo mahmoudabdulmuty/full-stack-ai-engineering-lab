@@ -30,15 +30,14 @@ An ordered collection of values in square brackets `[...]`, comma-separated, zer
 _Avoid_: array, push, splice
 
 **For loop**:
-`for item in collection:` — repeats an indented body once per item; the loop variable holds each element's **value** in turn, not its index. Only indented lines repeat. No block scope: the variable persists after the loop, holding the last value.
+`for item in collection:` assigns each element's **value** to `item` in turn. Only indented lines repeat. The loop creates no separate scope, so the last assignment survives. An empty loop makes no assignment. A new name stays undefined and an existing name keeps its value.
 _Avoid_: forEach (a JS method — not on Python lists), C-style `for (let i...)`, braces
 
 **Dictionary (dict)**:
-An insertion-ordered collection of key–value pairs in curly braces `{ "key": value }`. The Python twin of a JS object — find by **name**, not position. Keys are unique; values can be any type. Access with `d["key"]` (square brackets, no dot notation). Missing key → `KeyError` (not `undefined`); use `d.get("key")` for safe `None` or `d.get("key", default)`.
-_Avoid_: object (JS), map (different type), dot access `d.key`, index access `d[0]`
+An insertion-ordered collection of key–value pairs in curly braces `{ "key": value }`. Keys are unique and values can be any type. Use `d["key"]` for a string key. `d[0]` looks up the integer key `0`, regardless of position. A missing key raises `KeyError` with square brackets. Use `d.get("key")` for a default of `None` or `d.get("key", default)` to choose your own.
 
 **Boolean (bool) — comparisons**:
-Every comparison (`>`, `<`, `>=`, `<=`, `==`, `!=`) evaluates to `True`/`False` (capitalized) and can be stored in a variable. No coercion: `"5" == 5` → `False`. Strings compare case-sensitively, char-by-char.
+Comparisons can produce `True` or `False`. For example, `"5" == 5` is `False`, while `5 == 5.0` is `True`. Ordering incompatible values such as `"5" < 5` raises `TypeError`. Strings compare case-sensitively, character by character.
 _Avoid_: `===`, loose-equality thinking
 
 **Logical operators**:
@@ -89,7 +88,7 @@ A CSV reader that uses the header row as dictionary keys and yields one dictiona
 A resource-lifecycle block such as `with open(path, "r") as file:`. The file remains open inside the indented block and closes automatically when the block ends, including when an exception occurs. Ordinary lists and dictionaries already collected from the file remain usable afterward.
 
 **Dynamic typing**:
-Variables hold any type and can change type on reassignment — like JS `let`, but with no coercion surprises: `"1" + 1` raises an error instead of guessing.
+A name can refer to a different type on reassignment, like JS `let`. Python raises `TypeError` for `"1" + 1` because string concatenation requires another string.
 
 ## LLM helpers (course-specific)
 
