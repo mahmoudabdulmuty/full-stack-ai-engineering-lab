@@ -1,8 +1,8 @@
 # CAREER_EVIDENCE — proof of engineering capability
 
-Purpose: distinguish **“I studied this”** from **“I can credibly prove this.”**
+Record technical milestone evidence here. Career Intelligence owns applications, hiring decisions, CV/LinkedIn packaging and role-specific preparation.
 
-Update this file only after a meaningful project, deployment, project defense, major phase exit, interview-ready debugging/ownership story, or readiness audit. Routine lessons belong in `PROGRESS.md`, `REVIEW_QUEUE.md`, and `learning-records/`.
+Update only after a meaningful project, deployment, project defense, phase exit, debugging or ownership milestone, or readiness review. Link to the original work and [technical progress](PROGRESS.md).
 
 ## Evidence standard
 
@@ -15,7 +15,7 @@ For each milestone, record what can be verified:
 - failure handling and AI behavior evaluated;
 - production-like reliability/security demonstrated;
 - code, README, demo, logs, tests, or decision-record evidence;
-- CV-ready claim and interview-ready story;
+- personal contribution, help received and what the artifact supports,
 - remaining guidance and why it is not yet hiring evidence.
 
 Use the capability ladder from `PROGRESS.md`: **Introduced → Guided → Independent → Retained → Integrated → Production Evidence**. Never upgrade a milestone because it was completed or because time passed.
@@ -53,7 +53,7 @@ Reason: Python foundations and local data/file pipelines are developing, with us
 
 | Dimension | Current evidence | Important gap |
 |---|---|---|
-| Knowledge | M1–M3 closed; Module 3 is Guided overall; M4 next | complete M4 and verify fragile Python-specific semantics on schedule |
+| Knowledge | [Course M1–M4 complete](PROGRESS.md#current-resume-pointer), M3 assessment and M4 Guided | verify independent transfer and delayed retrieval in technical work |
 | Independent implementation | learner-written practice, Module 2 capstone, and a guided Module 3 assessment | cold changed-context pipeline work with reduced scaffolding |
 | Retention | several cold checks passed | file/CSV lifecycle, accumulators, and dynamic keys remain scheduled |
 | Integration | Module 2 capstone and Module 3 local multi-file/CSV pipelines | real provider/API and cross-system integration |
@@ -78,18 +78,11 @@ Reason: Python foundations and local data/file pipelines are developing, with us
 - **AI evaluation/reliability/security:**
 - **Architecture and trade-offs explained:**
 - **Decision records:**
-- **README/demo/CV-ready claim:**
-- **Interview-ready story:**
+- **README/demo and attributable contribution**
 - **Capability level and evidence:**
 - **Still guided / remaining gap:**
 - **Application-readiness impact:**
 
 ## Application-readiness stages
 
-- **Stage A — Learning:** foundations developing; insufficient target-role evidence.
-- **Stage B — Early Portfolio:** independent features/projects appearing; major backend/AI gaps remain.
-- **Stage C — Credible Adjacent Applications:** evidence supports roles leveraging existing frontend experience plus growing backend/AI capability.
-- **Stage D — Competitive Full-Stack AI Applications:** serious deployed work demonstrates required capabilities.
-- **Stage E — Strong Target Positioning:** strong end-to-end ownership, project evidence, debugging, architecture reasoning, communication, and interview readiness.
-
-Stages are evidence-based, non-binary, and never job guarantees.
+Use the [roadmap gates](ROADMAP.md#application-readiness-gates) to interpret technical evidence. A stage gives no hiring guarantee.

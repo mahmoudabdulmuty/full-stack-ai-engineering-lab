@@ -11,8 +11,8 @@ The outcome is the ability to independently clarify, build, debug, test, explain
 
 ## Standing rules
 
-1. **Training Mode protects skill acquisition.** Mahmoud writes core challenge code; the tutor uses Socratic questions, one hint at a time, and honest grading.
-2. **Production / AI-Assisted Mode follows evidence.** Once a capability is Independent and Retained, AI may help with boilerplate, unfamiliar APIs, review, refactoring ideas, documentation, test ideas, and debugging hypotheses. Mahmoud remains responsible for understanding, diffs, tests, architecture, security, and acceptance.
+1. Follow the [activity-specific teaching contract](START_HERE.md#teaching-contract). Mahmoud owns problem decomposition, implementation and verification in Training Mode.
+2. Separate AI-assisted delivery from evidence of independent skill. Review the diff, test the behavior and record material help.
 3. **Every major phase produces a credible artifact.** Deployed, tested, explained work beats playlist completion.
 4. **Patterns over frameworks.** Structured outputs, tool calling, retrieval, routing, validation, retries, evaluation, observability, latency, cost, reliability, and security outlast framework churn.
 5. **Start with the product problem.** RAG, agents, MCP, vector databases, LangChain/LangGraph, and multi-provider abstractions enter only when a requirement and evidence justify them.
@@ -29,7 +29,7 @@ Not every daily lesson needs all six stages. The tutor’s role and task specifi
 
 | Mode | Tutor supplies | Mahmoud increasingly owns |
 |---|---|---|
-| Early learning | goal, constraints, smaller steps, reasoning prompts, focused hints | implementation and explanations |
+| Early learning | goal, constraints, then smaller steps or hints if needed after initial reasoning | implementation and explanations |
 | Developing independence | problem, expected behavior, important constraints | names, data structures, control flow, boundaries, error handling |
 | Backend/project stage | requirements, acceptance criteria, constraints | design, implementation, tests, debugging, documentation |
 | Advanced product stage | product problem, constraints, review feedback | clarification, architecture, delivery, operation, decisions |
@@ -39,7 +39,7 @@ At checkpoints ask: **Am I giving Mahmoud structure he still needs, or structure
 
 ## Tutor, source, and reasoning policy
 
-- Keep DeepLearning.AI as the curriculum spine, but do not require passive viewing of every video. Inspect the authenticated transcript/notebook first, teach the missing capability, and require Mahmoud to predict, write, run, debug, and explain. Use a course video selectively when a visual demonstration or second explanation would materially improve understanding.
+- Use authenticated transcripts or notebooks for course lessons. The course sequence is complete. Use official documentation for the current project decision.
 - Use **GPT-5.6 Sol at Medium** for normal Socratic lessons and explanations. Use **Sol at High** for substantive implementation, test design, debugging, and assessments.
 - Use **GPT-6 Astra at High** for phase audits, difficult architecture decisions, project defense, and final hiring-readiness review. Escalate to **Astra XHigh** only for an unusually difficult unresolved decision or adversarial final audit. Max/Ultra is not part of the routine plan.
 - Higher reasoning effort must not replace learner reasoning. The tutor still withholds challenge implementation, fades scaffolding, and records material hints honestly. Re-check current model guidance at major phase boundaries because model availability and recommendations can change.
@@ -48,10 +48,11 @@ At checkpoints ask: **Am I giving Mahmoud structure he still needs, or structure
 
 - DeepLearning.AI M1–M4 course coverage is complete. The Module 3 Supplier Review closed as Guided. Continue the first personal automation in Training Mode and revisit fragile skills through spaced review.
 - Compress concepts already understood from JavaScript/TypeScript: diagnose the transferable concept, teach Python-specific semantics, use one small transfer task, and move on when demonstrated.
-- Keep prediction discipline strong during fundamentals. Later target predictions at non-obvious state, files, mutability, failures, and integrations rather than every trivial print.
+- Predict non-obvious state, file effects, data shapes or failures when that will reveal a mental model.
 - Use unfamiliar code progressively: trace behavior, explain data flow, locate bugs, preserve behavior while changing a feature, and review another implementation.
 - Add type hints and async/await basics when Module 4/project needs them—not earlier for completeness.
-- **Exit evidence:** retained Python foundations; a cold Module 3 project; and a small personal automation using a real budget-capped LLM call. The automation must be reproducible from a clean environment, keep configuration/secrets outside the repository, use clear import/module boundaries and exception handling, complete an HTTP/JSON request-response path, save validated output, expose failures, and include a few learner-owned regression tests. Before release, check representative inputs against a simple baseline and explicit quality/failure criteria, separating structural validity from usefulness and recording latency/cost. Mahmoud must explain the complete flow and which guarantees are deterministic versus probabilistic.
+- **Provider boundary.** Handwritten fixtures test known examples. Echo stubs exercise local plumbing. A guided course notebook demonstrates real calls in that environment. For the automation, use synthetic or approved data, a bounded request and explicit authorization for any spend. Keep secrets outside Git.
+- **Exit evidence.** Demonstrate retained Python foundations and independent integration in a changed context. The Guided Supplier Review remains closed. Verify the remaining transfer in this automation. Reproduce a real budget-capped call from a clean environment with clear modules, HTTP/JSON handling, validation, visible failure and safe persistence. Learner-owned regression tests must include rejection without losing earlier valid output. Compare representative inputs with a simple baseline, separating structural validity from usefulness. Record latency and cost. Explain which guarantees are deterministic.
 
 ## Phase 2 — Production backend
 
@@ -137,7 +138,7 @@ The defense output records strengths, shallow areas, technical/architecture/reli
 
 ### Production incident mode
 
-Only after deployment, provide symptoms such as 500s, dependency latency, database failure, bad release, cost spike, or unexpected AI behavior. Require: observe → logs/metrics → hypotheses → reproduce → mitigate → root cause → fix → regression protection → short postmortem.
+After lab deployment, rehearse an incident from symptoms through mitigation, diagnosis, regression protection and follow-up. Coach real workplace incidents when they arise, prioritizing safe recovery.
 
 ## Lightweight architecture decisions
 
@@ -149,7 +150,7 @@ Examples include persistence choice, sync vs async, RAG vs no RAG, streaming, fr
 
 ## Market calibration and focused CS floor
 
-At major phase boundaries or roughly every 4–6 weeks when useful, inspect reliable current hiring evidence across repeated target roles. For any roadmap change state: what changed, supporting evidence, signal repetition, relevance to target roles, what changes, and what deliberately does not.
+At meaningful checkpoints use repeated signals supplied by Career Intelligence to decide whether a technical change warrants displacing planned work.
 
 Do not react to one post, recruiter, influencer, listing, or framework release. Before serious applications, add only the CS/interview floor repeatedly required by target roles—lists/arrays, hash maps, sets, stacks/queues, search/sort intuition, basic complexity, recursion basics, and practical problem solving. Avoid arbitrary months of LeetCode unless the market actually demands it.
 
@@ -161,7 +162,7 @@ Do not react to one post, recruiter, influencer, listing, or framework release. 
 - **Stage D — Competitive Full-Stack AI Applications:** serious deployed work demonstrates target capabilities.
 - **Stage E — Strong Target Positioning:** strong end-to-end ownership, debugging, architecture judgment, communication, and interview readiness.
 
-Advance through evidence, never elapsed time or course completion. No stage implies a job guarantee. At major milestones audit Knowledge, Independent Implementation, Retention, Integration, Debugging, Testing, Engineering Judgment, Product Judgment, Communication, and Hiring Evidence. Record the result in `CAREER_EVIDENCE.md`.
+Advance on observed evidence. No stage implies a job guarantee. At major milestones use the [checkpoint dimensions](CURRICULUM_MAP.md#major-checkpoint-audit) and record the result in [technical evidence](CAREER_EVIDENCE.md).
 
 ## Portfolio build order
 
@@ -171,7 +172,7 @@ Advance through evidence, never elapsed time or course completion. No stage impl
 
 ## Four-month execution and application target
 
-**Window:** 2026-09-05 through approximately 2027-01-05. **Capacity assumption:** 15–20 focused hours per week, with additional hours optional. Evidence gates still control advancement; the calendar does not convert Guided work into Independent mastery.
+**Historical plan only.** The September 2026 to January 2027 window and its 15–20 hour weekly assumption are no longer forecasts. The following original targets document planning history. The phase exit criteria above govern progression.
 
 | Period | Primary outcome | Exit evidence before moving on |
 |---|---|---|
@@ -180,22 +181,14 @@ Advance through evidence, never elapsed time or course completion. No stage impl
 | Month 3 — Nov 5 to Dec 4 | Build Enterprise Document Copilot v1 for one specific user, domain, and document task | Deployed end-to-end feature; representative and held-out evaluation; supported answers/abstention; access boundaries; streaming and visible failure UX |
 | Month 4 — Dec 5 to Jan 5 | Pilot, harden, improve, document, and defend the flagship; prepare and begin targeted applications | Observed feedback/failure drives an improvement; recovery procedure; README/demo; architecture walkthrough; project defense; targeted CV/LinkedIn/application package |
 
-This is a **January 2027 application-launch target**, not a promise that every advanced phase and both major projects will be production-deep by then. Begin Text-to-SQL in Month 4 only if the flagship has met its gates; otherwise continue it while applying. A strong flagship plus deployed automation/backend evidence is preferable to two rushed projects.
-
-When more than 20 hours are available, spend them on the current milestone's implementation, debugging, tests, evaluation, explanation, or pilot feedback. Do not add parallel courses, projects, or filler practice merely to consume the extra time. If sustained capacity falls below roughly 15 hours, preserve the sequence and move the application target rather than weakening the evidence gates.
-
-To protect current focus, do not begin a Growth Lab assessment stream during Module 4. After Module 4 and the DeepLearning.AI Python course are complete, the Growth Lab should begin with a text-first Engineering Discovery Interview that maps Mahmoud's real experience, demonstrated capabilities, self-reported claims, and still-Unknown areas across practical software engineering. Its existing async/concurrency and testing priorities remain provisional until discovery confirms or replaces them. Do not begin with voice pressure; introduce hard voice interviews later at meaningful project-defense or hiring-readiness milestones. Any 30–60 minute remediation must be justified by demonstrated weakness and replace—not add to—the week's planned hours. Use real work and project problems rather than a parallel curriculum or technology checklist.
+Continue the current deliverable until its evidence supports advancement. Adjust scope to actual capacity alongside work and ITIDA. Prioritize a tested vertical slice, measured product behavior and operational evidence before expanding the portfolio. Transferable development belongs in that work or real cases. Do not add a second study schedule.
 
 ## Career launch coordination
 
-- **Now through October:** keep technical focus; preserve evidence in this workspace. Do not add Guided course exercises to the CV as if they were hiring evidence.
-- **November:** reactivate LinkedIn, update the established frontend experience honestly, and begin role/company tracking. “Open to Work” may remain private or disabled until the application package is ready.
-- **December:** add only verified deployed project evidence, GitHub/demo links, measurable outcomes, and defensible technical claims to a master CV and LinkedIn.
-- **January 2027:** begin targeted applications while continuing the second project and interview practice. Use LinkedIn and direct company careers as the primary route, Wellfound for startup/remote roles, and GulfTalent/Bayt for Gulf opportunities.
-- The Full-Stack AI Engineering Lab owns the technical projects and their evidence. The Senior Engineering Growth Lab owns broader LinkedIn/CV packaging, interview stories, application strategy, and general software-engineering readiness. Share evidence without duplicating either track.
+Career Intelligence owns opportunity tracking, applications, hiring strategy, CV/LinkedIn packaging and application-specific interviews. Supply only verified evidence with contribution and assistance limits. Growth owns broader engineering judgment and Discovery. See [session routing](START_HERE.md#cross-project-awareness).
 
 ## Timeline and sources
 
-A broader planning estimate remains 6–9 months of consistent part-time work after Python fundamentals to complete the roadmap deeply and become more broadly competitive. The four-month window above is an earlier application-launch target that leverages Mahmoud's existing frontend experience; evidence gates—not the calendar—control readiness.
+Revisit planning after demonstrated milestones and observed capacity. Earlier application targets and duration estimates are historical, with no replacement deadline.
 
 Sources: `MISSION.md`; `PROGRESS.md`; `REVIEW_QUEUE.md`; `CAREER_EVIDENCE.md`; learning records; the verified hierarchy in `RESOURCES.md`; selected durable concepts from Chip Huyen’s *AI Engineering*; and current official documentation for Python, providers, frameworks, databases, testing, security, and deployment.

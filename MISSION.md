@@ -17,22 +17,22 @@ Mahmoud is a 4-year frontend developer (Vue 3 / Quasar / Pinia, light TypeScript
 - Can build a small end-to-end Python script that reads data, calls an LLM API, and does something useful with the response — without copying the course notebooks.
 - Can explain, in his own words, what happens when `get_llm_response()` runs, and why storing vs printing a response matters.
 - Ports a familiar concept from JS/TS to Python fluently (arrays → lists, objects → dictionaries, etc.).
-- Passes the end-of-module interview-style tests and the final per-module technical screening.
+- Can explain and defend work at meaningful checkpoints.
 - Ships one personal automation project using Python + an LLM API — built solo, tutor as reviewer.
 - Progressively takes ownership of requirements, design, testing, documentation, deployment, reliability, and technical decisions as scaffolding fades.
 - Produces employer-verifiable evidence: tested/deployed artifacts, clear READMEs and demos, defensible trade-offs, debugging stories, and honest limitations.
-- Uses AI tools strategically after the underlying capability is independently demonstrated, while remaining responsible for review, testing, security, and final acceptance.
+- Uses AI according to the [teaching contract](START_HERE.md#teaching-contract), retaining responsibility for engineering decisions and verification.
 
 ## Constraints
-- Frontend background: knows programming concepts, Python beginner. JS/TS analogies land well and should be used.
-- Teaching style: Socratic, no spoilers on errors, football/soccer analogies (no cooking) — Barcelona/Al-Ahly players ONLY (learner is cúlé + Ahlawy; Real Madrid players are banned), mini challenges after each module, knowledge checks, honest direct feedback. Keep pace reasonable.
-- Learning records and references live in `C:\Users\Mahmoud\Downloads\Projects\full-stack-ai-engineering-lab`.
-- All practice happens in local `.py` practice files with stubbed LLM helpers (no API key needed); code is ALWAYS learner-written, chat is for reasoning.
+- Use the frontend background for JS/TS comparisons. Check the relevant [technical evidence](PROGRESS.md) before choosing the level of support.
+- Use the activity-specific guidance in START_HERE.md. Prefer Vue or Barcelona/Al-Ahly analogies and avoid cooking examples.
+- Keep learning records and references in the active Full-Stack checkout.
+- Mahmoud writes training exercises. Local stubs and fixtures support offline learning. Follow the [Phase 1 provider boundary](ROADMAP.md#phase-1--python-core-and-local-automation-now) for real integration.
 - Optimize for capability rather than seat time: diagnose transferable programming knowledge, focus on Python-specific semantics, and move on after a small independent transfer task succeeds.
 - The tutor must gradually shift from teacher to coach to reviewer to interviewer. Success means decreasing tutor dependence, not increasing ceremony.
 
 ## Out of scope
 - Deep CS theory (algorithm analysis, data structures beyond what the course uses).
 - Math / machine-learning modeling — that's a different specialization.
-- Python web frameworks during the current fundamentals curriculum. FastAPI begins in the next project phase after M4 and the cold capstone.
+- FastAPI before the Phase 1 evidence gate.
 - Premature RAG, agents, MCP, framework hype, cloud complexity, or infrastructure without a demonstrated product requirement.

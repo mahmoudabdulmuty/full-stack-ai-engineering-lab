@@ -8,7 +8,7 @@ The workspace already has enough material. Progress is measured by learner-writt
 
 Use this hierarchy:
 
-1. The active DeepLearning.AI curriculum supplies the current learning sequence.
+1. Follow ROADMAP.md for project sequence. Use authenticated DeepLearning.AI material for formal course lessons.
 2. Official documentation is the authority for Python behavior, SDKs, APIs, models, framework syntax, deployment, and other changing facts.
 3. Chip Huyen's _AI Engineering_ supplies durable product and systems concepts, selected when a project needs them.
 4. `practice/`, cold rechecks, tests, and deployed projects supply evidence of ability.
@@ -31,7 +31,7 @@ Early lessons may model this process. Backend and product stages should increasi
 ## Now — Python and local automation
 
 - [DeepLearning.AI — AI Python for Beginners](https://www.deeplearning.ai/courses/ai-python-for-beginners/)
-  Authenticated M1–M4 coverage is complete. Module 3 and Module 4 retain their recorded Guided classifications. The Supplier Review closed as Guided, and the first real-provider automation is underway.
+  Authenticated M1–M4 coverage is complete. The Module 3 comprehensive assessment and Module 4 were Guided. See [current progress](PROGRESS.md#current-resume-pointer) for the automation checkpoint.
   Watching every video is not required for this learning plan. Use videos selectively when a visual demonstration, course-specific interface, or second explanation materially helps; transcript/notebook coverage plus learner-owned implementation, execution, explanation, and recheck remain the evidence path.
 - [The Python Tutorial](https://docs.python.org/3/tutorial/)
   Language authority for a programmer who is new to Python. Use on demand for semantics, files, exceptions, modules, classes, virtual environments, and standard-library behavior; do not run it as a second linear curriculum.
@@ -90,32 +90,27 @@ Verify every model name, API call, price, provider behavior, and framework examp
 - [OpenAI evaluation datasets guide](https://developers.openai.com/api/docs/guides/evaluation-getting-started) as soon as the first real feature has representative inputs and known failure modes, before public release; deepen the practice in Phase 3.
 - Retrieval, vector storage, RAG, agents, observability frameworks, or multi-provider abstractions only after a product requirement and evaluation justify the added complexity.
 
-## Market evidence (periodic, not curricular)
+## Market evidence
 
-At a major phase boundary or roughly every 4–6 weeks when useful, current hiring evidence may calibrate the roadmap. Use repeated signals across credible target-role postings and authoritative ecosystem sources; do not react to one recruiter, post, influencer, listing, or framework release.
-
-Any proposed roadmap change must state: what changed, supporting evidence, how repeated the signal is, relevance to the target roles/geographies, what should change, and what should deliberately remain unchanged. This checkpoint may justify a focused CS interview floor or post-deployment React/Next.js sprint; it must not interrupt the current Python sequence without a genuine prerequisite or repeated market need.
-
-Application-channel references for the January 2027 launch: [LinkedIn Jobs](https://www.linkedin.com/jobs/) and direct company career pages as the primary route; [Wellfound](https://wellfound.com/jobs/) for startup and remote roles; [GulfTalent](https://www.gulftalent.com/jobs) and [Bayt](https://www.bayt.com/en/international/jobs/) for Gulf opportunities. Use a small tracked set of well-matched roles rather than indiscriminate applications.
+Use repeated signals from Career Intelligence only when they would change a technical decision. Identify the trade-off with existing work before expanding scope.
 
 ## Tutor model and effort routing
 
 Current official references: [OpenAI model catalog](https://developers.openai.com/api/docs/models) and [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol). Verify again at major phase boundaries.
 
-For rate-limit continuity across Claude, GLM-5.3, Muse Spark, Gemini, Grok, and DeepSeek, use the dated workload-role matrix and calibration protocol in [`MODEL_FALLBACKS.md`](MODEL_FALLBACKS.md). These are closest role matches, not claims that provider models are identical. Switching models must preserve the same handoff, learner-ownership contract, and evidence gates.
+For tutor rate limits, consult the dated [fallback guidance](MODEL_FALLBACKS.md). Preserve the [resume pointer](PROGRESS.md#current-resume-pointer), learner ownership and evidence gates when switching models.
 
 - **Sol Medium:** default for normal lessons, explanations, retrieval, and Socratic practice.
 - **Sol High:** substantive implementation, debugging, test design, integration, and assessments.
 - **Astra High:** phase audits, difficult architecture decisions, project defense, and hiring-readiness audits.
 - **Astra XHigh:** rare escalation for the hardest unresolved or adversarial review. Max/Ultra is not a routine setting.
 
-Model strength never changes Training Mode ownership: Mahmoud writes challenge code and supplies the first prediction, diagnosis, design, and explanation.
+Model strength never changes the [teaching contract](START_HERE.md#teaching-contract).
 
 ## Tutor routing rules
 
-- Finish M4 before expanding the stack.
 - Fetch only the source needed for the current capability or project decision.
-- Teach a small concept, then require prediction, implementation, execution, explanation, and a changed-context recheck.
+- Use predictions and changed-context rechecks where they test a meaningful uncertainty.
 - Prefer blank-file projects and real integration failures over additional lesson artifacts.
 - Never treat guided completion, a stub response, or content consumption as production evidence.
 - Let Mahmoud increasingly find and interpret the official source; use the tutor to review the conclusion rather than always supplying it.
@@ -124,4 +119,4 @@ Model strength never changes Training Mode ownership: Mahmoud writes challenge c
 
 ## Recommended route
 
-**Finish M4 → cold Module 3 project → real API automation with regression tests and baseline evaluation → FastAPI + Pydantic backend → thin Vue/Quasar slice → baseline security/threat model → test and deploy → observe, improve, and deepen evaluation/reliability → introduce retrieval/tools only when measured need appears.**
+Use [ROADMAP.md](ROADMAP.md) for technical prerequisites and [PROGRESS.md](PROGRESS.md#current-resume-pointer) for the unfinished activity.
