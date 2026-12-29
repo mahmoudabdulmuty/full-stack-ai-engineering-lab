@@ -7,9 +7,10 @@
 <link rel="stylesheet" href="../assets/styles.css">
 <style>
   .seats { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
-  .seat { border: 2px solid var(--accent); border-radius: 10px; min-width: 110px; text-align: center; padding: .5rem .6rem; background: var(--paper); transition: all .25s; cursor: pointer; }
+  .seat { font: inherit; color: inherit; border: 2px solid var(--accent); border-radius: 10px; min-width: 110px; text-align: center; padding: .5rem .6rem; background: var(--paper); transition: transform .25s; cursor: pointer; }
   .seat .idx { display: block; font-size: .72rem; color: var(--muted); letter-spacing: .5px; }
-  .seat .val { font-weight: 700; font-size: .95rem; }
+  .seat:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .seat .val { font-weight: 700; font-size: .95rem; white-space: pre-wrap; }
   .seat:hover { transform: translateY(-3px); }
   .seat.new { animation: pop .5s ease; border-color: var(--good); }
   .seat.gone { animation: fade .45s ease forwards; border-color: var(--bad); }
@@ -19,7 +20,7 @@
   .controls input { border: 1px solid var(--line); border-radius: 8px; padding: .45rem .7rem; font-size: .9rem; }
   .controls button { border: 1px solid var(--accent); background: var(--paper); color: var(--accent); border-radius: 8px; padding: .45rem .9rem; cursor: pointer; font-weight: 600; font-size: .85rem; }
   .controls button:hover { background: var(--accent-soft); }
-  .log { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; font-size: .9rem; min-height: 3.4rem; }
+  .log { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; font-size: .9rem; min-height: 3.4rem; white-space: pre-wrap; }
   .len-badge { display: inline-block; background: var(--accent); color: #fff; border-radius: 99px; padding: .15rem .8rem; font-weight: 700; font-size: .9rem; }
   .warn { color: var(--bad); font-weight: 600; }
 </style>
@@ -40,7 +41,7 @@
 
   <h2 class="section">The squad</h2>
   <div class="seats" id="seats"></div>
-  <p style="font-size:.9rem; color:var(--muted);">Click any seat to read its index. Current length: <span class="len-badge" id="lenBadge">4</span></p>
+  <p style="font-size:.9rem; color:var(--muted);">Select any seat to read its index. Current length: <span class="len-badge" id="lenBadge">4</span></p>
 
   <h2 class="section">Controls</h2>
   <div class="controls">
@@ -54,7 +55,7 @@
   <div class="log" id="log" role="status">Try removing "Cubarsí". Predict where "Yamal" will sit.</div>
 
   <div class="note">
-    <strong>The compaction rule:</strong> only seats after the removed item shift. An unsuccessful removal leaves the list unchanged.
+    <strong>The compaction rule:</strong> only seats after the removed item shift. An unsuccessful removal leaves the list unchanged. Spaces count, including those at either end. This demo requires a nonempty name when appending.
   </div>
 
 </main>
@@ -75,12 +76,13 @@
   function render(flashIdx, mode) {
     seatsEl.innerHTML = "";
     squad.forEach(function (name, i) {
-      var d = document.createElement("div");
+      var d = document.createElement("button");
+      d.type = "button";
       d.className = "seat" + (flashIdx === i ? " " + mode : "");
       d.innerHTML = '<span class="idx">seat ' + i + '</span><span class="val"></span>';
       d.querySelector(".val").textContent = name;
       d.addEventListener("click", function () {
-        log('Click: squad[' + i + '] holds "' + name + '" — zero-based counting.');
+        log('squad[' + i + '] holds "' + name + '" — zero-based counting.');
       });
       seatsEl.appendChild(d);
     });
@@ -93,7 +95,7 @@
   }
 
   document.getElementById("appendBtn").addEventListener("click", function () {
-    var v = document.getElementById("appendInput").value.trim();
+    var v = document.getElementById("appendInput").value;
     if (!v) { log("Type a name first — append needs a value.", true); return; }
     squad.push(v);
     log('append("' + v + '") — built a NEW seat at index ' + (squad.length - 1) + ". Nothing else moved.");
@@ -101,7 +103,7 @@
   });
 
   document.getElementById("removeBtn").addEventListener("click", function () {
-    var v = document.getElementById("removeInput").value.trim();
+    var v = document.getElementById("removeInput").value;
     var idx = squad.indexOf(v);
     if (idx === -1) { log("ValueError: list.remove(x): x not in list. The squad is unchanged.", true); return; }
     squad.splice(idx, 1);
