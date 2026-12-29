@@ -18,7 +18,7 @@
 <div id="scorebar">
   <div class="wrap">
     <div class="bar"><i></i></div>
-    <span id="scoretext"></span>
+    <span id="scoretext" role="status"></span>
     <button id="reset">Reset</button>
   </div>
 </div>
@@ -26,7 +26,8 @@
 <main>
 
   <p class="lead">
-    Interview passed? This is the replay value — retake it cold in a week (spacing builds storage strength). Answers are shuffled; don't trust positions.
+    Multiple-choice options shuffle on load and reset. Only multiple-choice questions are scored.
+    Typed answers count toward attempts. Compare them with the key points and run your code separately.
   </p>
 
   <h2 class="section">Part 1 — Lists & Loops</h2>
@@ -47,12 +48,12 @@
     <p class="q">What does <code>x = [1, 2].append(3)</code> store in <code>x</code>?</p>
     <div class="options">
       <button class="option" data-correct="false"><code>[1, 2, 3]</code></button>
-      <button class="option" data-correct="true"><code>None</code> — mutators return nothing</button>
+      <button class="option" data-correct="true"><code>None</code> — the return value of append</button>
       <button class="option" data-correct="false"><code>3</code> — the appended value</button>
       <button class="option" data-correct="false"><code>TypeError</code> at assignment</button>
     </div>
     <div class="feedback"></div>
-    <div class="explanation">append mutates in place and returns None. Chaining or assigning from mutators silently produces None — the bug bites three lines later, not here.</div>
+    <div class="explanation"><code>append()</code> changes the list in place and returns <code>None</code>. Other methods differ. For example, <code>pop()</code> returns the removed item.</div>
   </div>
 
   <div class="card mcq" data-qid="m2q3">
@@ -64,13 +65,13 @@
       <button class="option" data-correct="true"><code>"z"</code> — persists holding the last value</button>
     </div>
     <div class="feedback"></div>
-    <div class="explanation">No block scope in Python. The loop variable is an ordinary name that survives the loop holding its final binding.</div>
+    <div class="explanation">This nonempty loop leaves <code>t</code> bound to the last item. An empty loop assigns nothing, so an earlier binding survives or the name may still be undefined.</div>
   </div>
 
-  <div class="card typed" data-qid="m2q4" data-required="for|append|len">
+  <div class="card typed" data-qid="m2q4">
     <p class="q">Write the accumulator: loop over <code>titles</code>, collect every title containing "py" (lowercase check) into <code>matches</code>, then print how many matched.</p>
     <textarea class="answer-box" rows="4"></textarea>
-    <button class="check">I'm done — check</button>
+    <button class="check">Compare with key points</button>
     <div class="feedback"></div>
     <div class="explanation">
       <strong>Key points:</strong>
@@ -95,7 +96,7 @@
       <button class="option" data-correct="true"><code>d["a"]</code></button>
     </div>
     <div class="feedback"></div>
-    <div class="explanation">Dicts are key-only: square brackets with the literal key. No dot access, no positional index — d[0] is a KeyError, not a position.</div>
+    <div class="explanation">Dictionary lookup uses keys. Here <code>d[0]</code> raises <code>KeyError</code> because this dictionary has no integer key <code>0</code>.</div>
   </div>
 
   <div class="card mcq" data-qid="m2q6">
@@ -110,10 +111,10 @@
     <div class="explanation">f-strings evaluate once, producing a new immutable string. Mutating the dict afterwards changes nothing about text already built. Rebuild the string to see new values.</div>
   </div>
 
-  <div class="card typed" data-qid="m2q7" data-required='f"|get_llm_response'>
+  <div class="card typed" data-qid="m2q7">
     <p class="q">Build a one-line prompt: given <code>reader = {"genre": "tech", "max": 300}</code>, create <code>prompt</code> with an f-string interpolating BOTH values, get the response with the helper that RETURNS it, and print that response.</p>
     <textarea class="answer-box" rows="4"></textarea>
-    <button class="check">I'm done — check</button>
+    <button class="check">Compare with key points</button>
     <div class="feedback"></div>
     <div class="explanation">
       <strong>Key points:</strong>
@@ -175,10 +176,10 @@
     <div class="explanation">The else-return trapdoor kills the loop on the first non-match — later players are never checked. Match → return immediately; no match → loop finishes, return None as the fallback line.</div>
   </div>
 
-  <div class="card typed" data-qid="m2q12" data-required="if|else|later_tasks">
+  <div class="card typed" data-qid="m2q12">
     <p class="q">The Book Tracker finale: loop over <code>tasks</code> (list of dicts with "minutes" and "description"). Tasks with <code>minutes &lt;= 20</code> go to <code>print_llm_response</code> now; the rest append their description to <code>later_tasks</code>. Print the count afterwards.</p>
     <textarea class="answer-box" rows="5"></textarea>
-    <button class="check">I'm done — check</button>
+    <button class="check">Compare with key points</button>
     <div class="feedback"></div>
     <div class="explanation">
       <strong>Key points:</strong>

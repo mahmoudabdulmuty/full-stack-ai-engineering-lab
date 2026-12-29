@@ -18,7 +18,7 @@
 <div id="scorebar">
   <div class="wrap">
     <div class="bar"><i></i></div>
-    <span id="scoretext"></span>
+    <span id="scoretext" role="status"></span>
     <button id="reset">Reset</button>
   </div>
 </div>
@@ -26,16 +26,15 @@
 <main>
 
   <p class="lead">
-    This mirrors the locked <em>Quiz 1</em> and the graded <em>Working with a Virtual Library</em> assignment.
-    Multiple-choice questions give instant feedback when you click. The open questions have a <em>type your answer</em> box
-    and a check button — commit before you reveal. Zero sugarcoating: if you reveal before thinking, you've cheated yourself.
+    Practice the concepts from Quiz 1 and the Virtual Library assignment. Multiple-choice options shuffle on load and reset.
+    Only multiple-choice questions are scored. Typed answers count toward attempts and are for self-review. Part B is separate.
   </p>
 
   <h2 class="section" id="part-a">Part A — Quiz</h2>
 
   <!-- Q1 -->
   <div class="card mcq" data-qid="q1">
-    <p class="q">Q1. What does <code>type(3.14)</code> return?</p>
+    <p class="q">Q1. What does <code>print(type(3.14))</code> display?</p>
     <div class="options">
       <button class="option" data-correct="true">&lt;class 'float'&gt;</button>
       <button class="option" data-correct="false">&lt;class 'str'&gt;</button>
@@ -59,7 +58,7 @@ score = "ten goals"</code></pre>
       does the same way — and one thing Python refuses to do that JS happily does.
     </div>
     <textarea class="answer-box" rows="4" placeholder="Why does it run? JS parallel? What does Python refuse?"></textarea>
-    <button class="check">I'm done — check</button>
+    <button class="check">Compare with key points</button>
     <div class="feedback"></div>
     <div class="explanation">
       <strong>Key points to hit:</strong>
@@ -80,17 +79,17 @@ score = "ten goals"</code></pre>
   </div>
 
   <!-- Q3 -->
-  <div class="card typed" data-qid="q3" data-required='f"|.2f'>
+  <div class="card typed" data-qid="q3">
     <p class="q">Q3. F-string formatting <small>(write the code, then check)</small></p>
     <div class="prompt">
-      Write a single f-string that prints the number <code>42.66666</code> rounded to <strong>2 decimal places</strong>.
+      Write an f-string that formats <code>42.66666</code> to <strong>2 decimal places</strong>.
     </div>
     <textarea class="answer-box" rows="2" placeholder='f"..."'></textarea>
-    <button class="check">I'm done — check</button>
+    <button class="check">Compare with key points</button>
     <div class="feedback"></div>
     <div class="explanation">
-      <strong>Key markers:</strong> the string must be an <em>f-string</em> (the <code>f</code> prefix) and it must carry the
-      format specifier <code>.2f</code> inside the braces: <code>f"{42.66666:.2f}"</code>.
+      Check that the expression evaluates to <code>'42.67'</code>. Either quote style works.
+      For example, <code>f"{42.66666:.2f}"</code> formats the value inside the braces.
     </div>
     <button class="reveal" data-reveal="a3">Reveal model answer</button>
     <div class="model-answer" id="a3">
@@ -201,7 +200,7 @@ print(result)</code></pre>
       need an <code>export</code> keyword before a function you want to import?
     </div>
     <textarea class="answer-box" rows="4" placeholder="from...import vs import — and export?"></textarea>
-    <button class="check">I'm done — check</button>
+    <button class="check">Compare with key points</button>
     <div class="feedback"></div>
     <div class="explanation">
       <strong>Key points to hit:</strong>
@@ -321,22 +320,21 @@ print(f"Sorry, {requested_book} is not in our system. Try the reservations desk.
   </div>
 
   <h2 class="section" id="grading">Grading</h2>
-  <p class="lead">Score yourself honestly — a self-graded test you cheat on is a lie you'll pay for in the module test.</p>
+  <p class="lead">Use this checklist for reflection. Only a reviewed attempt can establish independent work.</p>
   <ul class="checklist">
-    <li><input type="checkbox"> All 10 quiz questions answered correctly without peeking</li>
+    <li><input type="checkbox"> Reviewed all 10 answers and checked my reasoning before revealing solutions</li>
     <li><input type="checkbox"> Part B code runs with no errors in your notebook</li>
     <li><input type="checkbox"> You spotted both JS-habit traps in Part B <em>before</em> revealing them</li>
     <li><input type="checkbox"> You can explain the <code>None</code> question (Q7) out loud in your own words</li>
   </ul>
   <p>
-    If any box is unchecked, fix it, then reset the page (top bar) and retake. Green light on all four → you're ready to
-    close out Module 2 Lesson 1's final piece: handing a task list to the LLM.
+    Revisit uncertain answers in a different example. Reset clears attempts, disclosures and this checklist.
   </p>
 
 </main>
 
 <footer>
-  AI Python for Beginners (Andrew Ng, DeepLearning.AI) — Module 1 review. Next up: Module 2 review (built when we finish the module).
+  AI Python for Beginners (Andrew Ng, DeepLearning.AI) — Module 1 review.
 </footer>
 
 <script src="../assets/quiz.js"></script>
